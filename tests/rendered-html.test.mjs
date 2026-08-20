@@ -91,15 +91,35 @@ test("includes the multilingual active-listening reflection on slide three", asy
   assert.match(page, /currentSlide === 3/);
 });
 
+test("includes the multilingual TBL and UMT port proposal on slide four", async () => {
+  const page = await readFile(new URL("../app/page.tsx", import.meta.url), "utf8");
+  assert.match(page, /tblStages: Record<Language, StoryStage\[\]>/);
+  assert.match(page, /tblCopy: Record<Language, TblCopy>/);
+  assert.match(page, /Planet → People → Profit/);
+  assert.match(page, /all 17 Sustainable Development Goals/);
+  assert.match(page, /UMT Student Club/);
+  assert.match(page, /waste management app/);
+  assert.match(page, /Hành tinh → Con người → Lợi nhuận/);
+  assert.match(page, /Câu lạc bộ Sinh viên UMT/);
+  assert.match(page, /โลก → ผู้คน → ผลกำไร/);
+  assert.match(page, /ชมรมนักศึกษา UMT/);
+  assert.match(page, /tbl-planet-people-profit\.webp/);
+  assert.match(page, /umt-port-logistics\.webp/);
+  assert.match(page, /currentSlide === 4/);
+  assert.match(page, /goToSlide\(4\)/);
+});
+
 test("uses language-aware typography guards for translated slide copy", async () => {
   const [page, styles] = await Promise.all([
     readFile(new URL("../app/page.tsx", import.meta.url), "utf8"),
     readFile(new URL("../app/globals.css", import.meta.url), "utf8"),
   ]);
-  assert.equal((page.match(/data-language=\{language\}/g) ?? []).length, 3);
+  assert.equal((page.match(/data-language=\{language\}/g) ?? []).length, 4);
   assert.match(styles, /accent-slide\[data-language="vi"\]/);
   assert.match(styles, /accent-slide\[data-language="th"\]/);
   assert.match(styles, /story-slide\[data-language="vi"\]/);
+  assert.match(styles, /tbl-slide\[data-language="vi"\]/);
+  assert.match(styles, /tbl-slide\[data-language="th"\]/);
   assert.match(styles, /intro-slide\[data-language="th"\]/);
   assert.match(styles, /text-wrap: balance/);
   assert.match(styles, /overflow-wrap: anywhere/);
