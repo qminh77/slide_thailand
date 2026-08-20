@@ -42,6 +42,12 @@ test("keeps all three languages and accessible controls in the slide source", as
   assert.match(page, /gallery-viewer/);
   assert.match(page, /setSelectedIndex/);
   assert.match(page, /onTouchStart/);
+  assert.match(page, /handleDeckTouchStart/);
+  assert.match(page, /handleDeckTouchEnd/);
+  assert.match(page, /mobile-deck-nav/);
+  assert.match(page, /Swipe sideways to change slides/);
+  assert.equal((page.match(/\{mobileDeckNav\}/g) ?? []).length, 4);
+  assert.match(page, /selectedIndex === null && mobileDeckNav/);
   assert.equal((page.match(/src: "\/images\/journey-\d{2}[^"]+\.(?:webp|mp4)"/g) ?? []).length, 24);
   assert.match(page, /TransitionPhase = "idle" \| "enter" \| "hold" \| "exit"/);
   assert.match(page, /prefers-reduced-motion|navigation-hint/);
@@ -133,7 +139,7 @@ test("gives the listening and sustainability chapters distinct desktop art direc
   assert.match(styles, /Slide 04 becomes a port field report/);
   assert.match(styles, /\.tbl-port-image \{ position: absolute; inset: 0;/);
   assert.match(styles, /\.tbl-model-image \{ position: absolute; top: 12%; right: 5%;/);
-  assert.match(styles, /\.tbl-model-image img \{ object-fit: contain;/);
+  assert.match(styles, /\.tbl-model-image img \{ object-fit: contain !important;/);
   assert.match(styles, /\.tbl-model-image figcaption \{ display: none;/);
 });
 
@@ -168,4 +174,10 @@ test("uses language-aware typography guards for translated slide copy", async ()
   assert.match(styles, /\.accent-stage-content \{[^}]*align-content: start/s);
   assert.match(styles, /text-wrap: balance/);
   assert.match(styles, /overflow-wrap: anywhere/);
+  assert.match(styles, /Readability and touch navigation refinements/);
+  assert.match(styles, /\.mobile-deck-nav button \{[^}]*min-height: 48px/s);
+  assert.match(styles, /font-size: clamp\(15px,3\.9vw,17px\)/);
+  assert.match(styles, /overflow-y: auto; overscroll-behavior: contain/);
+  assert.match(styles, /\.transition-curtain\.idle \{ visibility: hidden; \}/);
+  assert.match(styles, /\.presentation-shell \{ overflow-x: clip; overflow-y: visible; \}/);
 });

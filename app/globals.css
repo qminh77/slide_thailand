@@ -14,6 +14,7 @@
 html, body {
   margin: 0;
   min-height: 100%;
+  overflow-x: hidden;
   background: #11110f;
 }
 
@@ -33,6 +34,8 @@ button { color: inherit; }
   overflow: hidden;
   background: #11110f;
 }
+
+.mobile-deck-nav { display: none; }
 
 .intro-slide {
   position: relative;
@@ -738,7 +741,7 @@ button { color: inherit; }
 .tbl-port-image::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
 .tbl-model-image::after { display: none; }
 .tbl-port-image::after { background: linear-gradient(90deg, rgba(8,37,31,0.62), transparent 65%), linear-gradient(0deg, rgba(8,37,31,0.72), transparent 58%); }
-.tbl-model-image img { object-fit: contain; object-position: 50% 50%; background: #071c19; transform: scale(1); animation: imageSettles 5s 200ms cubic-bezier(0.22,1,0.36,1) forwards; }
+.tbl-model-image img { object-fit: contain !important; object-position: 50% 50% !important; background: #071c19; transform: scale(1); animation: imageSettles 5s 200ms cubic-bezier(0.22,1,0.36,1) forwards; }
 .tbl-port-image img { object-fit: cover; object-position: center 51%; filter: saturate(0.9) contrast(1.05); transform: scale(1.04); animation: filmSettles 5s 340ms cubic-bezier(0.22,1,0.36,1) forwards; }
 .tbl-port-image { border-top: 4px solid var(--tbl-ochre); }
 
@@ -1710,6 +1713,10 @@ button { color: inherit; }
 .transition-curtain.enter,
 .transition-curtain.hold,
 .transition-curtain.exit { pointer-events: auto; }
+.transition-curtain.idle { visibility: hidden; }
+.transition-curtain.enter,
+.transition-curtain.hold,
+.transition-curtain.exit { visibility: visible; }
 
 .transition-curtain::before,
 .transition-curtain::after {
@@ -2327,7 +2334,7 @@ button { color: inherit; }
   .tbl-port-image figcaption { left: auto; right: 5%; bottom: 3.2%; color: rgba(247,240,223,0.68); }
   .tbl-port-image figcaption b { display: none; }
   .tbl-model-image { position: absolute; top: 12%; right: 5%; z-index: 6; width: 12.75%; height: 34%; border: 5px solid #f7f0df; background: #071c19; box-shadow: 0 28px 80px rgba(0,0,0,0.38); transform: rotate(1.5deg); }
-  .tbl-model-image img { object-fit: contain; object-position: center; transform: scale(1); }
+  .tbl-model-image img { object-fit: contain !important; object-position: center !important; transform: scale(1); }
   .tbl-model-image::after { display: none; }
   .tbl-model-image figcaption { display: none; }
   .tbl-meta { top: 8.5%; left: 5%; right: 5%; color: rgba(247,240,223,0.72); }
@@ -2388,6 +2395,142 @@ button { color: inherit; }
   .tbl-stage-body { font-size: clamp(6.2px,0.52vw,8.8px); line-height: 1.34; }
   .tbl-stage-content.stage-apply .tbl-stage-body { font-size: clamp(5px,0.43vw,7.2px); line-height: 1.25; }
   .tbl-takeaway { bottom: 8.5%; min-height: 40px; }
+}
+
+/* Readability and touch navigation refinements shared by every chapter. */
+@media (min-width: 901px) {
+  .stage-content,
+  .accent-stage-content,
+  .tbl-stage-content { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+  .stage-body { font-size: clamp(13px,0.95vw,17px); line-height: 1.58; }
+  .stage-tabs button b { font-size: clamp(10px,0.68vw,13px); }
+  .story-takeaway button,
+  .accent-takeaway button,
+  .tbl-takeaway button { min-height: 42px; font-size: clamp(10px,0.6vw,11.5px); }
+  .story-footer,
+  .accent-footer,
+  .tbl-footer,
+  .end-footer { font-size: 10px; }
+  .accent-stage-content > p { font-size: clamp(13.5px,0.95vw,16.5px); line-height: 1.58; }
+  .accent-stage-tabs button b { font-size: clamp(10px,0.68vw,13px); }
+  .tbl-stage-body { font-size: clamp(13.5px,0.92vw,15.5px); line-height: 1.52; }
+  .tbl-stage-content.stage-apply .tbl-stage-body { font-size: clamp(11.5px,0.76vw,13px); line-height: 1.48; }
+  .tbl-stage-tabs button b { font-size: clamp(10px,0.67vw,12.5px); }
+}
+
+@media (max-width: 900px) {
+  .presentation-shell { overflow-x: clip; overflow-y: visible; }
+  .intro-slide,
+  .story-slide,
+  .accent-slide,
+  .tbl-slide,
+  .end-slide { animation: none; overscroll-behavior-x: contain; }
+
+  .mobile-deck-nav {
+    position: fixed;
+    left: 14px;
+    right: 14px;
+    bottom: max(12px,env(safe-area-inset-bottom));
+    z-index: 19;
+    display: grid;
+    grid-template-columns: 52px 1fr 52px;
+    align-items: center;
+    min-height: 58px;
+    padding: 5px;
+    border: 1px solid rgba(245,237,219,0.34);
+    border-radius: 18px;
+    color: #f5eddb;
+    background: rgba(10,35,31,0.93);
+    box-shadow: 0 14px 38px rgba(0,0,0,0.32);
+    backdrop-filter: blur(16px);
+  }
+  .mobile-deck-nav button { display: grid; place-items: center; min-width: 48px; min-height: 48px; border: 0; border-radius: 13px; color: #082f29; background: #70c9b9; font-size: 22px; font-weight: 900; }
+  .mobile-deck-nav button:disabled { opacity: 0.28; }
+  .mobile-deck-nav span { display: grid; gap: 2px; min-width: 0; text-align: center; }
+  .mobile-deck-nav b { font-size: 11px; letter-spacing: 0.15em; }
+  .mobile-deck-nav i { overflow: hidden; color: rgba(245,237,219,0.7); font-size: 9px; font-style: normal; letter-spacing: 0.04em; text-overflow: ellipsis; white-space: nowrap; }
+
+  .slide-progress,
+  .story-footer,
+  .accent-footer,
+  .tbl-footer,
+  .end-footer { display: none; }
+  .story-panel,
+  .accent-panel,
+  .tbl-panel { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+  .stage-tabs button,
+  .accent-stage-tabs button,
+  .tbl-stage-tabs button { min-height: 48px; }
+  .story-language-switcher button,
+  .accent-language-switcher button,
+  .tbl-language-switcher button,
+  .end-language-switcher button { min-height: 36px; }
+}
+
+@media (max-width: 900px) and (orientation: portrait) {
+  .description { font-size: 15px; line-height: 1.58; }
+  .story-panel,
+  .accent-panel,
+  .tbl-panel { min-height: 0; }
+  .stage-tabs button b,
+  .accent-stage-tabs button b,
+  .tbl-stage-tabs button b { font-size: clamp(10px,2.7vw,12px); line-height: 1.25; }
+  .stage-content,
+  .accent-stage-content,
+  .tbl-stage-content,
+  .tbl-stage-content.stage-apply { display: block; min-height: 0; padding: 28px 0; }
+  .stage-content h3,
+  .accent-stage-content h3,
+  .tbl-stage-title h3 { margin-bottom: 18px; font-size: clamp(31px,8vw,43px); line-height: 1.02; }
+  .stage-body,
+  .accent-stage-content > p,
+  .tbl-stage-body,
+  .tbl-stage-content.stage-apply .tbl-stage-body { column-count: 1; font-size: clamp(15px,3.9vw,17px); line-height: 1.62; }
+  .story-takeaway,
+  .accent-takeaway,
+  .tbl-takeaway { grid-template-columns: auto 1fr; gap: 11px; padding: 12px; }
+  .story-takeaway p,
+  .accent-takeaway p,
+  .tbl-takeaway p { font-size: clamp(14px,3.7vw,16px); line-height: 1.45; }
+  .story-takeaway button,
+  .accent-takeaway button,
+  .tbl-takeaway button { grid-column: 1 / -1; justify-content: space-between; max-width: none; min-height: 48px; font-size: 10px; }
+  .story-brand,
+  .end-brand { font-size: 9px; }
+  .story-language-switcher button,
+  .end-language-switcher button { min-width: 34px; font-size: 9px; }
+
+  .end-slide { height: max(100svh,760px); min-height: 760px; }
+  .end-content { top: 88px; bottom: 92px; width: calc(100% - 44px); overflow-y: auto; transform: none; }
+  .end-subtitle { max-width: 92%; font-size: 14px; line-height: 1.58; }
+  .end-lessons span { font-size: 10px; line-height: 1.35; white-space: normal; }
+  .end-direction { font-size: 9px; }
+  .end-replay { min-height: 48px; font-size: 10px; }
+}
+
+@media (max-width: 900px) and (orientation: landscape) and (max-height: 600px) {
+  .mobile-deck-nav { left: 50%; right: auto; bottom: 7px; grid-template-columns: 44px 120px 44px; min-height: 48px; width: 218px; transform: translateX(-50%); }
+  .mobile-deck-nav button { min-width: 40px; min-height: 40px; font-size: 18px; }
+  .mobile-deck-nav i { display: none; }
+  .story-panel,
+  .accent-panel,
+  .tbl-panel { padding-bottom: 60px; }
+  .stage-content,
+  .accent-stage-content,
+  .tbl-stage-content,
+  .tbl-stage-content.stage-apply { overflow-y: auto; overscroll-behavior: contain; }
+  .stage-body,
+  .accent-stage-content > p,
+  .tbl-stage-body { font-size: clamp(9px,1.15vw,11px); line-height: 1.46; }
+  .tbl-stage-content.stage-apply .tbl-stage-body { font-size: clamp(8px,1vw,9.5px); line-height: 1.4; }
+  .stage-tabs button b,
+  .accent-stage-tabs button b,
+  .tbl-stage-tabs button b { font-size: 8px; }
+  .story-takeaway p,
+  .accent-takeaway p,
+  .tbl-takeaway p { font-size: 10px; }
+  .end-content { top: 58px; bottom: 58px; overflow-y: auto; transform: none; }
+  .end-subtitle { font-size: 9px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
