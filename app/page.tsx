@@ -136,6 +136,35 @@ type TblCopy = {
   transitionForward: string;
   transitionBack: string;
   transitionHome: string;
+  nextSlide: string;
+};
+
+type EndCopy = {
+  slideAria: string;
+  backToSlide: string;
+  fieldNote: string;
+  closingChapter: string;
+  thankYou: string;
+  titleLead: string;
+  titleAccent: string;
+  subtitle: string;
+  lessonOne: string;
+  lessonTwo: string;
+  lessonThree: string;
+  lessonFour: string;
+  fourLessons: string;
+  oneDirection: string;
+  replay: string;
+  back: string;
+  slideProgress: string;
+  explore: string;
+  imageAltOne: string;
+  imageAltTwo: string;
+  imageAltThree: string;
+  imageAltFour: string;
+  transitionForward: string;
+  transitionBack: string;
+  transitionHome: string;
 };
 
 const copy: Record<Language, SlideCopy> = {
@@ -483,7 +512,7 @@ const storyStages: Record<Language, StoryStage[]> = {
 
 const storyCopy: Record<Language, StoryCopy> = {
   vi: {
-    slideAria: "Thái Lan — slide 2 trên 4",
+    slideAria: "Thái Lan — slide 2 trên 5",
     filmAria: "Cảnh đạp xe ban đêm tại Thái Lan",
     fieldNote: "BANGKOK · GHI CHÉP 02",
     recording: "GHI",
@@ -512,7 +541,7 @@ const storyCopy: Record<Language, StoryCopy> = {
     nextSlide: "Tiếp · Lắng nghe toàn cầu",
   },
   th: {
-    slideAria: "ประเทศไทย — สไลด์ 2 จาก 4",
+    slideAria: "ประเทศไทย — สไลด์ 2 จาก 5",
     filmAria: "ภาพปั่นจักรยานยามค่ำคืนในประเทศไทย",
     fieldNote: "กรุงเทพฯ · บันทึก 02",
     recording: "บันทึก",
@@ -541,7 +570,7 @@ const storyCopy: Record<Language, StoryCopy> = {
     nextSlide: "ถัดไป · การฟังระดับโลก",
   },
   en: {
-    slideAria: "Thailand — slide 2 of 4",
+    slideAria: "Thailand — slide 2 of 5",
     filmAria: "Cycling through Thailand at night",
     fieldNote: "BANGKOK · FIELD NOTE 02",
     recording: "REC",
@@ -690,7 +719,7 @@ const accentStages: Record<Language, StoryStage[]> = {
 
 const accentCopy: Record<Language, AccentCopy> = {
   vi: {
-    slideAria: "Thái Lan — slide 3 trên 4",
+    slideAria: "Thái Lan — slide 3 trên 5",
     visualAria: "Sinh viên tập trung lắng nghe trong lớp học tại Thái Lan",
     imageAlt: "Sinh viên quốc tế lắng nghe bài giảng tại Thái Lan",
     insetAlt: "Nhóm sinh viên sau một hoạt động học tập công nghệ",
@@ -726,7 +755,7 @@ const accentCopy: Record<Language, AccentCopy> = {
     nextSlide: "Tiếp · Hành tinh, Con người, Lợi nhuận",
   },
   th: {
-    slideAria: "ประเทศไทย — สไลด์ 3 จาก 4",
+    slideAria: "ประเทศไทย — สไลด์ 3 จาก 5",
     visualAria: "นักเรียนตั้งใจฟังในชั้นเรียนที่ประเทศไทย",
     imageAlt: "นักเรียนนานาชาติกำลังฟังการบรรยายในประเทศไทย",
     insetAlt: "กลุ่มนักเรียนหลังทำกิจกรรมด้านเทคโนโลยี",
@@ -762,7 +791,7 @@ const accentCopy: Record<Language, AccentCopy> = {
     nextSlide: "ถัดไป · โลก ผู้คน ผลกำไร",
   },
   en: {
-    slideAria: "Thailand — slide 3 of 4",
+    slideAria: "Thailand — slide 3 of 5",
     visualAria: "Students listening closely during a lecture in Thailand",
     imageAlt: "International students listening during a lecture in Thailand",
     insetAlt: "A student team after a technology learning activity",
@@ -918,7 +947,7 @@ const tblStages: Record<Language, StoryStage[]> = {
 
 const tblCopy: Record<Language, TblCopy> = {
   vi: {
-    slideAria: "Thái Lan — slide 4 trên 4",
+    slideAria: "Thái Lan — slide 4 trên 5",
     visualAria: "Mô hình Hành tinh, Con người, Lợi nhuận và cảng UMT",
     tblImageAlt: "Minh họa mô hình Hành tinh dẫn đến Con người và Lợi nhuận bền vững",
     portImageAlt: "Sinh viên UMT học logistics thực tế tại cảng container",
@@ -943,9 +972,10 @@ const tblCopy: Record<Language, TblCopy> = {
     transitionForward: "Tiếp theo · Hành tinh, Con người, Lợi nhuận",
     transitionBack: "Quay lại · Lắng nghe toàn cầu",
     transitionHome: "Trở về · Nhật ký Thái Lan",
+    nextSlide: "Kết thúc · Điều còn ở lại",
   },
   th: {
-    slideAria: "ประเทศไทย — สไลด์ 4 จาก 4",
+    slideAria: "ประเทศไทย — สไลด์ 4 จาก 5",
     visualAria: "โมเดลโลก ผู้คน ผลกำไร และท่าเรือของ UMT",
     tblImageAlt: "ภาพแสดงโลกที่นำไปสู่ผู้คนและผลกำไรอย่างยั่งยืน",
     portImageAlt: "นักศึกษา UMT เรียนรู้โลจิสติกส์จริงที่ท่าเรือตู้คอนเทนเนอร์",
@@ -970,9 +1000,10 @@ const tblCopy: Record<Language, TblCopy> = {
     transitionForward: "ถัดไป · โลก ผู้คน ผลกำไร",
     transitionBack: "ย้อนกลับ · การฟังระดับโลก",
     transitionHome: "กลับสู่ · บันทึกประเทศไทย",
+    nextSlide: "บทส่งท้าย · สิ่งที่ยังคงอยู่",
   },
   en: {
-    slideAria: "Thailand — slide 4 of 4",
+    slideAria: "Thailand — slide 4 of 5",
     visualAria: "The Planet, People, Profit model and UMT port opportunity",
     tblImageAlt: "An illustration of Planet leading to People and sustainable Profit",
     portImageAlt: "UMT students learning practical logistics at a container port",
@@ -997,6 +1028,91 @@ const tblCopy: Record<Language, TblCopy> = {
     transitionForward: "Up next · Planet, People, Profit",
     transitionBack: "Back to · Global listening",
     transitionHome: "Return to · Thailand field notes",
+    nextSlide: "Finale · What stays with us",
+  },
+};
+
+const endCopy: Record<Language, EndCopy> = {
+  vi: {
+    slideAria: "Thái Lan — slide kết thúc 5 trên 5",
+    backToSlide: "Quay lại slide 4",
+    fieldNote: "THAILAND · GHI CHÉP CUỐI",
+    closingChapter: "CHƯƠNG KẾT · KHỞI ĐẦU MỚI",
+    thankYou: "CẢM ƠN",
+    titleLead: "Hành trình khép lại.",
+    titleAccent: "Bài học còn vang.",
+    subtitle: "Chúng tôi rời Thái Lan với nhiều hơn những bức ảnh — đó là khả năng thích nghi, lắng nghe, kết nối và hành động có trách nhiệm.",
+    lessonOne: "THÍCH NGHI",
+    lessonTwo: "LẮNG NGHE",
+    lessonThree: "KẾT NỐI",
+    lessonFour: "BỀN VỮNG",
+    fourLessons: "BỐN BÀI HỌC",
+    oneDirection: "MỘT HƯỚNG ĐI",
+    replay: "XEM LẠI HÀNH TRÌNH",
+    back: "SLIDE 04",
+    slideProgress: "Tiến trình slide",
+    explore: "KẾT THÚC",
+    imageAltOne: "Nhóm sinh viên cùng nhau trong chuyến đi Thái Lan",
+    imageAltTwo: "Khoảnh khắc học tập và kết nối tại Thái Lan",
+    imageAltThree: "Thành phố Bangkok bên sông về đêm",
+    imageAltFour: "Sinh viên UMT trong hoạt động học tập tại cảng",
+    transitionForward: "Kết thúc · Điều còn ở lại",
+    transitionBack: "Quay lại · Hành tinh, Con người, Lợi nhuận",
+    transitionHome: "Bắt đầu lại · Một hành trình, ngàn nhịp sống",
+  },
+  th: {
+    slideAria: "ประเทศไทย — สไลด์ปิดท้าย 5 จาก 5",
+    backToSlide: "กลับไปสไลด์ 4",
+    fieldNote: "ประเทศไทย · บันทึกสุดท้าย",
+    closingChapter: "บทส่งท้าย · จุดเริ่มต้นใหม่",
+    thankYou: "ขอบคุณ",
+    titleLead: "การเดินทางจบลง",
+    titleAccent: "แต่บทเรียนยังคงอยู่",
+    subtitle: "เราเดินทางออกจากประเทศไทยพร้อมสิ่งที่มากกว่าภาพถ่าย — ความสามารถในการปรับตัว รับฟัง เชื่อมโยง และลงมือทำอย่างรับผิดชอบ",
+    lessonOne: "ปรับตัว",
+    lessonTwo: "รับฟัง",
+    lessonThree: "เชื่อมโยง",
+    lessonFour: "ยั่งยืน",
+    fourLessons: "สี่บทเรียน",
+    oneDirection: "หนึ่งทิศทาง",
+    replay: "ชมการเดินทางอีกครั้ง",
+    back: "สไลด์ 04",
+    slideProgress: "ความคืบหน้าของสไลด์",
+    explore: "จบบริบูรณ์",
+    imageAltOne: "กลุ่มนักเรียนร่วมกันระหว่างการเดินทางในประเทศไทย",
+    imageAltTwo: "ช่วงเวลาแห่งการเรียนรู้และการเชื่อมโยงในประเทศไทย",
+    imageAltThree: "กรุงเทพฯ ริมแม่น้ำในยามค่ำคืน",
+    imageAltFour: "นักศึกษา UMT ระหว่างกิจกรรมการเรียนรู้ที่ท่าเรือ",
+    transitionForward: "บทส่งท้าย · สิ่งที่ยังคงอยู่",
+    transitionBack: "ย้อนกลับ · โลก ผู้คน ผลกำไร",
+    transitionHome: "เริ่มใหม่ · หนึ่งการเดินทาง พันจังหวะชีวิต",
+  },
+  en: {
+    slideAria: "Thailand — closing slide 5 of 5",
+    backToSlide: "Back to slide 4",
+    fieldNote: "THAILAND · FINAL FIELD NOTE",
+    closingChapter: "CLOSING CHAPTER · NEW BEGINNING",
+    thankYou: "THANK YOU",
+    titleLead: "The trip ends.",
+    titleAccent: "The lessons travel on.",
+    subtitle: "We leave Thailand with more than photographs — we carry the ability to adapt, listen, connect, and act with responsibility.",
+    lessonOne: "ADAPT",
+    lessonTwo: "LISTEN",
+    lessonThree: "CONNECT",
+    lessonFour: "SUSTAIN",
+    fourLessons: "FOUR LESSONS",
+    oneDirection: "ONE DIRECTION",
+    replay: "REPLAY THE JOURNEY",
+    back: "SLIDE 04",
+    slideProgress: "Slide progress",
+    explore: "THE END",
+    imageAltOne: "The student group together during the Thailand journey",
+    imageAltTwo: "A moment of learning and connection in Thailand",
+    imageAltThree: "Bangkok by the river at night",
+    imageAltFour: "UMT students during a learning activity at the port",
+    transitionForward: "Finale · What stays with us",
+    transitionBack: "Back to · Planet, People, Profit",
+    transitionHome: "Begin again · One journey, a thousand rhythms",
   },
 };
 
@@ -1011,10 +1127,10 @@ const htmlLanguage: Record<Language, string> = { vi: "vi", th: "th", en: "en" };
 export default function Home() {
   const [language, setLanguage] = useState<Language>("vi");
   const [switching, setSwitching] = useState(false);
-  const [currentSlide, setCurrentSlide] = useState<1 | 2 | 3 | 4>(1);
+  const [currentSlide, setCurrentSlide] = useState<1 | 2 | 3 | 4 | 5>(1);
   const [activeStage, setActiveStage] = useState(0);
   const [transitionPhase, setTransitionPhase] = useState<TransitionPhase>("idle");
-  const [transitionTarget, setTransitionTarget] = useState<1 | 2 | 3 | 4 | null>(null);
+  const [transitionTarget, setTransitionTarget] = useState<1 | 2 | 3 | 4 | 5 | null>(null);
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const [galleryPage, setGalleryPage] = useState(0);
   const slideRef = useRef<HTMLElement>(null);
@@ -1030,6 +1146,7 @@ export default function Home() {
   const tblText = tblCopy[language];
   const sustainabilityStages = tblStages[language];
   const sustainabilityStage = sustainabilityStages[activeStage];
+  const endingText = endCopy[language];
   const selectedItem = selectedIndex === null ? null : galleryItems[selectedIndex];
   const transitioning = transitionPhase !== "idle";
   const galleryPageCount = Math.ceil(galleryItems.length / 9);
@@ -1080,7 +1197,7 @@ export default function Home() {
     }, 180);
   }, [language, switching]);
 
-  const goToSlide = useCallback((nextSlide: 1 | 2 | 3 | 4) => {
+  const goToSlide = useCallback((nextSlide: 1 | 2 | 3 | 4 | 5) => {
     if (transitioning || nextSlide === currentSlide) return;
     setTransitionTarget(nextSlide);
     setTransitionPhase("enter");
@@ -1178,19 +1295,31 @@ export default function Home() {
         return;
       }
 
-      if (event.key === "ArrowLeft" && activeStage === 0) {
-        event.preventDefault();
-        goToSlide(3);
-      } else if (event.key === "ArrowLeft") {
-        event.preventDefault();
-        selectStage(activeStage - 1);
+      if (currentSlide === 4) {
+        if (event.key === "ArrowLeft" && activeStage === 0) {
+          event.preventDefault();
+          goToSlide(3);
+        } else if (event.key === "ArrowLeft") {
+          event.preventDefault();
+          selectStage(activeStage - 1);
+        }
+        if ((event.key === "ArrowRight" || event.key === " ") && activeStage === 3) {
+          event.preventDefault();
+          goToSlide(5);
+        } else if (event.key === "ArrowRight" || event.key === " ") {
+          event.preventDefault();
+          selectStage(activeStage + 1);
+        }
+        return;
       }
-      if ((event.key === "ArrowRight" || event.key === " ") && activeStage === 3) {
+
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        goToSlide(4);
+      }
+      if (event.key === "ArrowRight" || event.key === " ") {
         event.preventDefault();
         goToSlide(1);
-      } else if (event.key === "ArrowRight" || event.key === " ") {
-        event.preventDefault();
-        selectStage(activeStage + 1);
       }
     };
     window.addEventListener("keydown", handleKey);
@@ -1202,19 +1331,77 @@ export default function Home() {
       <span className="curtain-number">{String(transitionTarget ?? currentSlide).padStart(2, "0")}</span>
       <p>{
         transitionTarget === 1
-          ? (currentSlide === 4 ? tblText.transitionHome : storyText.transitionBack)
+          ? (currentSlide === 5 ? endingText.transitionHome : storyText.transitionBack)
           : transitionTarget === 2 && currentSlide === 3
             ? accentText.transitionBack
             : transitionTarget === 3 && currentSlide === 4
               ? tblText.transitionBack
               : transitionTarget === 3
                 ? accentText.transitionForward
-                : transitionTarget === 4
-                  ? tblText.transitionForward
-                  : text.next
+                : transitionTarget === 4 && currentSlide === 5
+                  ? endingText.transitionBack
+                  : transitionTarget === 4
+                    ? tblText.transitionForward
+                    : transitionTarget === 5
+                      ? endingText.transitionForward
+                      : text.next
       }</p>
     </div>
   );
+
+  if (currentSlide === 5) {
+    return (
+      <main className="presentation-shell">
+        <section className={`end-slide ${switching ? "is-switching" : ""}`} data-language={language} ref={slideRef} aria-label={endingText.slideAria}>
+          <div className="end-collage">
+            <figure className="end-photo end-photo-one"><Image src="/images/journey-05-crowd.webp" alt={endingText.imageAltOne} fill priority sizes="(max-width: 900px) 55vw, 34vw" /></figure>
+            <figure className="end-photo end-photo-two"><Image src="/images/journey-02-team-talk.webp" alt={endingText.imageAltTwo} fill sizes="(max-width: 900px) 46vw, 24vw" /></figure>
+            <figure className="end-photo end-photo-three"><Image src="/images/journey-24-river-night-poster.webp" alt={endingText.imageAltThree} fill sizes="(max-width: 900px) 46vw, 22vw" /></figure>
+            <figure className="end-photo end-photo-four"><Image src="/images/umt-port-logistics.webp" alt={endingText.imageAltFour} fill sizes="(max-width: 900px) 46vw, 23vw" /></figure>
+            <div className="end-collage-wash" aria-hidden="true" />
+          </div>
+
+          <header className="end-header">
+            <button className="end-brand" type="button" onClick={() => goToSlide(4)} aria-label={endingText.backToSlide}><span className="brand-mark">TH</span><span>FIELD NOTES</span></button>
+            <div className="end-tools">
+              <span>{endingText.closingChapter}</span>
+              <div className="end-language-switcher" aria-label={text.language}>
+                {languages.map((item) => <button className={language === item.id ? "active" : ""} key={item.id} type="button" onClick={() => changeLanguage(item.id)} aria-label={item.longLabel} aria-pressed={language === item.id}>{item.label}</button>)}
+              </div>
+              <button className="end-fullscreen" type="button" onClick={enterFullscreen} aria-label={text.fullscreen} title={text.fullscreen}>⛶</button>
+            </div>
+          </header>
+
+          <article className="end-content">
+            <div className="end-chapter"><span>05</span><i /> <b>05</b></div>
+            <p className="end-kicker">{endingText.fieldNote}</p>
+            <h1><span>{endingText.titleLead}</span><em>{endingText.titleAccent}</em></h1>
+            <p className="end-subtitle">{endingText.subtitle}</p>
+
+            <div className="end-lessons" aria-label={endingText.fourLessons}>
+              <span><i>01</i>{endingText.lessonOne}</span>
+              <span><i>02</i>{endingText.lessonTwo}</span>
+              <span><i>03</i>{endingText.lessonThree}</span>
+              <span><i>04</i>{endingText.lessonFour}</span>
+            </div>
+
+            <div className="end-direction"><span>{endingText.fourLessons}</span><i /><b>{endingText.oneDirection}</b></div>
+            <button className="end-replay" type="button" onClick={() => goToSlide(1)}><span>{endingText.replay}</span><i aria-hidden="true">↺</i></button>
+          </article>
+
+          <div className="end-thanks" aria-hidden="true"><span>{endingText.thankYou}</span><i>✦</i></div>
+
+          <footer className="end-footer">
+            <button type="button" onClick={() => goToSlide(4)}><span>←</span> {endingText.back}</button>
+            <nav className="end-progress" aria-label={endingText.slideProgress}><b>05</b><span><i /></span><em>05</em></nav>
+            <p><kbd>←</kbd><kbd>→</kbd> {endingText.explore}</p>
+          </footer>
+
+          {transitionCurtain}
+        </section>
+      </main>
+    );
+  }
 
   if (currentSlide === 4) {
     const stageParagraphs = sustainabilityStage.body.split("\n\n");
@@ -1267,12 +1454,12 @@ export default function Home() {
 
             <div className="tbl-takeaway">
               <span aria-hidden="true">◎</span><p>{sustainabilityStage.cue}</p>
-              <button type="button" onClick={() => activeStage === sustainabilityStages.length - 1 ? goToSlide(1) : selectStage(activeStage + 1)}>{activeStage === sustainabilityStages.length - 1 ? tblText.restartJourney : `${tblText.next} ${sustainabilityStages[activeStage + 1].label}`}<i aria-hidden="true">→</i></button>
+              <button type="button" onClick={() => activeStage === sustainabilityStages.length - 1 ? goToSlide(5) : selectStage(activeStage + 1)}>{activeStage === sustainabilityStages.length - 1 ? tblText.nextSlide : `${tblText.next} ${sustainabilityStages[activeStage + 1].label}`}<i aria-hidden="true">→</i></button>
             </div>
 
             <footer className="tbl-footer">
               <button type="button" onClick={() => goToSlide(3)}><span>←</span> {tblText.back}</button>
-              <nav className="tbl-progress" aria-label={tblText.slideProgress}><b>04</b><span><i /></span><em>04</em></nav>
+              <nav className="tbl-progress" aria-label={tblText.slideProgress}><b>04</b><span><i /></span><em>05</em></nav>
               <p><kbd>←</kbd><kbd>→</kbd> {tblText.explore}</p>
             </footer>
           </article>
@@ -1349,7 +1536,7 @@ export default function Home() {
 
             <footer className="accent-footer">
               <button type="button" onClick={() => goToSlide(2)}><span>←</span> {accentText.back}</button>
-              <nav className="accent-progress" aria-label={accentText.slideProgress}><b>03</b><span><i /></span><em>04</em></nav>
+              <nav className="accent-progress" aria-label={accentText.slideProgress}><b>03</b><span><i /></span><em>05</em></nav>
               <p><kbd>←</kbd><kbd>→</kbd> {accentText.explore}</p>
             </footer>
           </article>
@@ -1419,7 +1606,7 @@ export default function Home() {
 
             <footer className="story-footer">
               <button type="button" onClick={() => goToSlide(1)}><span>←</span> {storyText.back}</button>
-              <nav className="story-progress" aria-label={storyText.slideProgress}><b>02</b><span><i /></span><em>04</em></nav>
+              <nav className="story-progress" aria-label={storyText.slideProgress}><b>02</b><span><i /></span><em>05</em></nav>
               <p><kbd>←</kbd><kbd>→</kbd> {storyText.explore}</p>
             </footer>
           </article>
@@ -1432,7 +1619,7 @@ export default function Home() {
 
   return (
     <main className="presentation-shell">
-      <section className="intro-slide" data-language={language} ref={slideRef} aria-label="Thailand — slide 1 of 4">
+      <section className="intro-slide" data-language={language} ref={slideRef} aria-label="Thailand — slide 1 of 5">
         <div className="paper-noise" aria-hidden="true" />
 
         <header className="slide-header">
@@ -1484,7 +1671,7 @@ export default function Home() {
         </div>
 
         <div className="thai-stamp" aria-hidden="true"><span>สวัสดี</span><i /><small>SAWASDEE</small></div>
-        <nav className="slide-progress" aria-label="Slide progress"><span className="current">01</span><span className="track"><i /></span><span>04</span></nav>
+        <nav className="slide-progress" aria-label="Slide progress"><span className="current">01</span><span className="track"><i /></span><span>05</span></nav>
         <button className="navigation-hint" type="button" onClick={() => goToSlide(2)} aria-label={text.next}><kbd>→</kbd> / <kbd>SPACE</kbd></button>
         {transitionCurtain}
 

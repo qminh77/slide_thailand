@@ -8,6 +8,7 @@ An extensible TypeScript web presentation designed as a 16:9 slide deck.
 - Slide 02: multilingual O–U–C–A reflection about cultural habits, empathy, and adapting to Thai traffic
 - Slide 03: multilingual O–U–C–A reflection about accents, active listening, and communication in global IT teams
 - Slide 04: multilingual O–U–C–A reflection connecting the Zoom game, Triple Bottom Line, the 17 SDGs, and a cross-major UMT port sustainability club
+- Slide 05: cinematic multilingual closing chapter summarizing Adapt, Listen, Connect, and Sustain, with a replay journey action
 - Interactive 24-item viewer with desktop gallery pages, thumbnails, keyboard arrows, and mobile swipe navigation
 - Covered slide handoff: the next slide changes only while the transition curtain fully hides the deck
 - Responsive presentation layout for desktop, mobile portrait, mobile landscape, and fullscreen display
