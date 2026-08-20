@@ -23,11 +23,10 @@ test("server-renders the Thailand introduction", async () => {
   assert.match(html, /Thailand — Một hành trình, ngàn nhịp sống/i);
   assert.match(html, /Một hành trình/);
   assert.match(html, /Ngàn nhịp sống/);
-  assert.match(html, /memory-crowd\.webp/);
-  assert.match(html, /memory-stage\.webp/);
-  assert.match(html, /memory-rooftop\.webp/);
-  assert.match(html, /memory-walk\.mp4/);
-  assert.match(html, /memory-ride\.mp4/);
+  assert.match(html, /journey-01-room\.webp/);
+  assert.match(html, /journey-12-classroom-focus\.webp/);
+  assert.match(html, /journey-18-activity\.mp4/);
+  assert.match(html, /journey-24-river-night\.mp4/);
   assert.doesNotMatch(html, /codex-preview|SkeletonPreview|Starter Project/i);
 });
 
@@ -43,6 +42,8 @@ test("keeps all three languages and accessible controls in the slide source", as
   assert.match(page, /gallery-viewer/);
   assert.match(page, /setSelectedIndex/);
   assert.match(page, /onTouchStart/);
+  assert.equal((page.match(/src: "\/images\/journey-\d{2}[^"]+\.(?:webp|mp4)"/g) ?? []).length, 24);
+  assert.match(page, /TransitionPhase = "idle" \| "enter" \| "hold" \| "exit"/);
   assert.match(page, /prefers-reduced-motion|navigation-hint/);
 });
 
