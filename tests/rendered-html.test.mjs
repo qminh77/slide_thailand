@@ -134,6 +134,7 @@ test("gives the listening and sustainability chapters distinct desktop art direc
   assert.match(styles, /\.tbl-port-image \{ position: absolute; inset: 0;/);
   assert.match(styles, /\.tbl-model-image \{ position: absolute; top: 12%; right: 5%;/);
   assert.match(styles, /\.tbl-model-image img \{ object-fit: contain;/);
+  assert.match(styles, /\.tbl-model-image figcaption \{ display: none;/);
 });
 
 test("provides a native Next.js build path for Vercel", async () => {
