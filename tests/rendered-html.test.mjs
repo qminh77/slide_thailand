@@ -23,7 +23,9 @@ test("server-renders the Thailand introduction", async () => {
   assert.match(html, /Thailand — Một hành trình, ngàn nhịp sống/i);
   assert.match(html, /Một hành trình/);
   assert.match(html, /Ngàn nhịp sống/);
-  assert.match(html, /intro-friends\.webp/);
+  assert.match(html, /memory-event\.webp/);
+  assert.match(html, /memory-walk\.mp4/);
+  assert.match(html, /memory-ride\.mp4/);
   assert.doesNotMatch(html, /codex-preview|SkeletonPreview|Starter Project/i);
 });
 
@@ -35,5 +37,6 @@ test("keeps all three languages and accessible controls in the slide source", as
   assert.match(page, /English/);
   assert.match(page, /aria-pressed/);
   assert.match(page, /requestFullscreen/);
+  assert.match(page, /autoPlay muted loop playsInline/);
   assert.match(page, /prefers-reduced-motion|navigation-hint/);
 });
