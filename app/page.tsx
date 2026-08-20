@@ -1704,14 +1704,10 @@ export default function Home() {
         </div>
 
         <div className="memory-wall" aria-label={text.galleryTitle}>
-          <div className="gallery-meta">
-            <div><strong>{text.galleryTitle}</strong><span>{text.galleryHint}</span></div>
-            <nav className="gallery-page-controls" aria-label={text.galleryTitle}>
-              <button type="button" onClick={() => setGalleryPage((page) => Math.max(0, page - 1))} disabled={galleryPage === 0} aria-label={text.previous}>←</button>
-              <span>{String(galleryPage + 1).padStart(2, "0")} / {String(galleryPageCount).padStart(2, "0")}</span>
-              <button type="button" onClick={() => setGalleryPage((page) => Math.min(galleryPageCount - 1, page + 1))} disabled={galleryPage === galleryPageCount - 1} aria-label={text.nextMedia}>→</button>
-            </nav>
-          </div>
+          <nav className="gallery-page-controls" aria-label={text.galleryTitle}>
+            <button type="button" onClick={() => setGalleryPage((page) => Math.max(0, page - 1))} disabled={galleryPage === 0} aria-label={text.previous}>←</button>
+            <button type="button" onClick={() => setGalleryPage((page) => Math.min(galleryPageCount - 1, page + 1))} disabled={galleryPage === galleryPageCount - 1} aria-label={text.nextMedia}>→</button>
+          </nav>
           <div className="gallery-grid">
             {galleryItems.map((item, index) => (
               <button
@@ -1728,9 +1724,6 @@ export default function Home() {
                 ) : (
                   <Image src={item.src} alt="" fill priority={index < 3} sizes="(max-width: 900px) 68vw, 24vw" />
                 )}
-                <span className="tile-shade" aria-hidden="true" />
-                <span className="tile-label">{item.kind === "video" && <i />} {item.label}</span>
-                <span className="tile-open" aria-hidden="true">↗</span>
               </button>
             ))}
           </div>
@@ -1746,7 +1739,6 @@ export default function Home() {
           <div className="gallery-viewer" role="dialog" aria-modal="true" aria-label={`${text.galleryTitle}: ${selectedItem.label}`}>
             <div className="viewer-panel">
               <header className="viewer-topbar">
-                <p><span>{String(selectedIndex + 1).padStart(2, "0")}</span> / {String(galleryItems.length).padStart(2, "0")} · {selectedItem.label}</p>
                 <button type="button" onClick={() => setSelectedIndex(null)} aria-label={text.close}><span aria-hidden="true">×</span></button>
               </header>
 
@@ -1771,7 +1763,6 @@ export default function Home() {
                 <button className="viewer-arrow next" type="button" onClick={() => moveGallery(1)} aria-label={text.nextMedia}>→</button>
               </div>
 
-              <div className="viewer-caption"><span>{selectedItem.label}</span><p>{selectedItem.caption[language]}</p></div>
               <div className="viewer-thumbnails" aria-label={text.galleryTitle}>
                 {galleryItems.map((item, index) => (
                   <button key={item.id} type="button" className={index === selectedIndex ? "active" : ""} onClick={() => setSelectedIndex(index)} aria-label={`${index + 1}. ${item.caption[language]}`} aria-current={index === selectedIndex ? "true" : undefined}>
