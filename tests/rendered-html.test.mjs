@@ -23,7 +23,9 @@ test("server-renders the Thailand introduction", async () => {
   assert.match(html, /Thailand — Một hành trình, ngàn nhịp sống/i);
   assert.match(html, /Một hành trình/);
   assert.match(html, /Ngàn nhịp sống/);
-  assert.match(html, /memory-event\.webp/);
+  assert.match(html, /memory-crowd\.webp/);
+  assert.match(html, /memory-stage\.webp/);
+  assert.match(html, /memory-rooftop\.webp/);
   assert.match(html, /memory-walk\.mp4/);
   assert.match(html, /memory-ride\.mp4/);
   assert.doesNotMatch(html, /codex-preview|SkeletonPreview|Starter Project/i);
@@ -38,5 +40,23 @@ test("keeps all three languages and accessible controls in the slide source", as
   assert.match(page, /aria-pressed/);
   assert.match(page, /requestFullscreen/);
   assert.match(page, /autoPlay muted loop playsInline/);
+  assert.match(page, /gallery-viewer/);
+  assert.match(page, /setSelectedIndex/);
+  assert.match(page, /onTouchStart/);
   assert.match(page, /prefers-reduced-motion|navigation-hint/);
+});
+
+test("includes the complete interactive O-U-C-A reflection on slide two", async () => {
+  const page = await readFile(new URL("../app/page.tsx", import.meta.url), "utf8");
+  assert.match(page, /Observe/);
+  assert.match(page, /Understand/);
+  assert.match(page, /Connect/);
+  assert.match(page, /Apply/);
+  assert.match(page, /cycling straight into oncoming traffic/);
+  assert.match(page, /Empathy needs/);
+  assert.match(page, /professional or technical abilities/);
+  assert.match(page, /stay in the “right lane”/);
+  assert.match(page, /memory-ride\.mp4/);
+  assert.match(page, /aria-current/);
+  assert.match(page, /activeStage/);
 });
