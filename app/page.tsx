@@ -162,6 +162,10 @@ type EndCopy = {
   imageAltTwo: string;
   imageAltThree: string;
   imageAltFour: string;
+  imageAltFive: string;
+  imageAltSix: string;
+  imageAltSeven: string;
+  imageAltEight: string;
   transitionForward: string;
   transitionBack: string;
   transitionHome: string;
@@ -1056,6 +1060,10 @@ const endCopy: Record<Language, EndCopy> = {
     imageAltTwo: "Khoảnh khắc học tập và kết nối tại Thái Lan",
     imageAltThree: "Thành phố Bangkok bên sông về đêm",
     imageAltFour: "Sinh viên UMT trong hoạt động học tập tại cảng",
+    imageAltFive: "Khoảnh khắc vui chơi của nhóm trong chuyến đi",
+    imageAltSix: "Nhóm bạn đồng hành trên xe trong hành trình",
+    imageAltSeven: "Một hoạt động tương tác đầy năng lượng của sinh viên",
+    imageAltEight: "Hai sinh viên cùng tập trung trong lớp học",
     transitionForward: "Kết thúc · Điều còn ở lại",
     transitionBack: "Quay lại · Hành tinh, Con người, Lợi nhuận",
     transitionHome: "Bắt đầu lại · Một hành trình, ngàn nhịp sống",
@@ -1083,6 +1091,10 @@ const endCopy: Record<Language, EndCopy> = {
     imageAltTwo: "ช่วงเวลาแห่งการเรียนรู้และการเชื่อมโยงในประเทศไทย",
     imageAltThree: "กรุงเทพฯ ริมแม่น้ำในยามค่ำคืน",
     imageAltFour: "นักศึกษา UMT ระหว่างกิจกรรมการเรียนรู้ที่ท่าเรือ",
+    imageAltFive: "ช่วงเวลาแห่งความสนุกของกลุ่มระหว่างการเดินทาง",
+    imageAltSix: "กลุ่มเพื่อนร่วมเดินทางด้วยกันบนรถ",
+    imageAltSeven: "กิจกรรมแบบมีส่วนร่วมที่เต็มไปด้วยพลังของนักเรียน",
+    imageAltEight: "นักเรียนสองคนตั้งใจเรียนร่วมกันในชั้นเรียน",
     transitionForward: "บทส่งท้าย · สิ่งที่ยังคงอยู่",
     transitionBack: "ย้อนกลับ · โลก ผู้คน ผลกำไร",
     transitionHome: "เริ่มใหม่ · หนึ่งการเดินทาง พันจังหวะชีวิต",
@@ -1110,6 +1122,10 @@ const endCopy: Record<Language, EndCopy> = {
     imageAltTwo: "A moment of learning and connection in Thailand",
     imageAltThree: "Bangkok by the river at night",
     imageAltFour: "UMT students during a learning activity at the port",
+    imageAltFive: "A playful group moment during the journey",
+    imageAltSix: "Friends travelling together in the van",
+    imageAltSeven: "An energetic interactive student activity",
+    imageAltEight: "Two students focusing together in class",
     transitionForward: "Finale · What stays with us",
     transitionBack: "Back to · Planet, People, Profit",
     transitionHome: "Begin again · One journey, a thousand rhythms",
@@ -1358,6 +1374,10 @@ export default function Home() {
             <figure className="end-photo end-photo-two"><Image src="/images/journey-02-team-talk.webp" alt={endingText.imageAltTwo} fill sizes="(max-width: 900px) 46vw, 24vw" /></figure>
             <figure className="end-photo end-photo-three"><Image src="/images/journey-24-river-night-poster.webp" alt={endingText.imageAltThree} fill sizes="(max-width: 900px) 46vw, 22vw" /></figure>
             <figure className="end-photo end-photo-four"><Image src="/images/umt-port-logistics.webp" alt={endingText.imageAltFour} fill sizes="(max-width: 900px) 46vw, 23vw" /></figure>
+            <figure className="end-photo end-photo-five"><Image src="/images/journey-06-play.webp" alt={endingText.imageAltFive} fill sizes="(max-width: 900px) 34vw, 17vw" /></figure>
+            <figure className="end-photo end-photo-six"><Image src="/images/journey-14-van-team.webp" alt={endingText.imageAltSix} fill sizes="(max-width: 900px) 34vw, 17vw" /></figure>
+            <figure className="end-photo end-photo-seven"><Image src="/images/journey-18-activity-poster.webp" alt={endingText.imageAltSeven} fill sizes="(max-width: 900px) 34vw, 17vw" /></figure>
+            <figure className="end-photo end-photo-eight"><Image src="/images/journey-11-classroom-duo.webp" alt={endingText.imageAltEight} fill sizes="(max-width: 900px) 34vw, 17vw" /></figure>
             <div className="end-collage-wash" aria-hidden="true" />
           </div>
 

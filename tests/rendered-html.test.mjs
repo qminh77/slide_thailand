@@ -117,6 +117,9 @@ test("includes a complete multilingual closing slide", async () => {
   assert.match(page, /The trip ends/);
   assert.match(page, /end-lessons/);
   assert.match(page, /end-collage/);
+  assert.equal((page.match(/end-photo end-photo-(?:one|two|three|four|five|six|seven|eight)/g) ?? []).length, 8);
+  assert.match(page, /journey-18-activity-poster\.webp/);
+  assert.match(page, /journey-14-van-team\.webp/);
   assert.match(page, /REPLAY THE JOURNEY/);
   assert.match(page, /currentSlide === 5/);
   assert.match(page, /goToSlide\(5\)/);
