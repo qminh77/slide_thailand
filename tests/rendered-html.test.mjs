@@ -184,6 +184,12 @@ test("uses language-aware typography guards for translated slide copy", async ()
   assert.match(styles, /\.mobile-deck-nav button \{[^}]*min-height: 48px/s);
   assert.match(styles, /font-size: clamp\(15px,3\.9vw,17px\)/);
   assert.match(styles, /overflow-y: auto; overscroll-behavior: contain/);
+  assert.match(styles, /Mobile presentation system: contextual controls and collision-free layouts/);
+  assert.match(styles, /\.accent-slide \.mobile-deck-nav \{[^}]*--mobile-nav-accent: var\(--signal-bright\)/s);
+  assert.match(styles, /\.tbl-slide \.mobile-deck-nav \{[^}]*--mobile-nav-accent: var\(--tbl-ochre\)/s);
+  assert.match(styles, /grid-template-columns: repeat\(2,minmax\(0,1fr\)\)/);
+  assert.match(styles, /\.intro-slide \.slide-copy \{[^}]*position: relative[^}]*grid-row: 2/s);
+  assert.match(styles, /\.story-panel,[\s\S]*padding: 24px 20px calc\(106px \+ env\(safe-area-inset-bottom\)\)/);
   assert.match(styles, /\.transition-curtain\.idle \{ visibility: hidden; \}/);
   assert.match(styles, /\.presentation-shell \{ overflow-x: clip; overflow-y: visible; \}/);
 });
