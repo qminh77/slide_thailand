@@ -125,6 +125,16 @@ test("includes a complete multilingual closing slide", async () => {
   assert.match(page, /goToSlide\(5\)/);
 });
 
+test("gives the listening and sustainability chapters distinct desktop art directions", async () => {
+  const styles = await readFile(new URL("../app/globals.css", import.meta.url), "utf8");
+  assert.match(styles, /Desktop art directions/);
+  assert.match(styles, /Slide 03 becomes a full-screen listening studio/);
+  assert.match(styles, /\.accent-visual \{ position: absolute; inset: 0;/);
+  assert.match(styles, /Slide 04 becomes a port field report/);
+  assert.match(styles, /\.tbl-port-image \{ position: absolute; inset: 0;/);
+  assert.match(styles, /\.tbl-model-image \{ position: absolute; top: 14%; right: 5%;/);
+});
+
 test("uses language-aware typography guards for translated slide copy", async () => {
   const [page, styles] = await Promise.all([
     readFile(new URL("../app/page.tsx", import.meta.url), "utf8"),
