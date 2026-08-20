@@ -544,6 +544,133 @@ button { color: inherit; }
   filter: blur(4px);
 }
 
+/* Slide 03 — global English, active listening, and the signal/noise metaphor. */
+.accent-slide {
+  --signal: #176b62;
+  --signal-bright: #67c6b7;
+  position: relative;
+  display: grid;
+  grid-template-columns: 48% 52%;
+  width: min(100vw, calc(100svh * 16 / 9));
+  height: min(100svh, calc(100vw * 9 / 16));
+  min-height: min(640px, 100svh);
+  overflow: hidden;
+  background: #e9efe7;
+  isolation: isolate;
+  animation: slideArrives 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.accent-slide:fullscreen { width: 100vw; height: 100vh; min-height: 0; }
+
+.accent-visual {
+  position: relative;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+  color: #f2ebdc;
+  background: #102825;
+  clip-path: inset(0 100% 0 0);
+  animation: storyFilmReveals 950ms 80ms cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+.accent-visual > img { object-fit: cover; object-position: 54% center; filter: saturate(0.72) contrast(1.08) brightness(0.72); transform: scale(1.06); animation: filmSettles 5s 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.accent-visual::before { content: ""; position: absolute; inset: 0; z-index: 3; opacity: 0.2; pointer-events: none; background-image: radial-gradient(rgba(255,255,255,0.34) 0.45px, transparent 0.55px); background-size: 4px 4px; }
+.accent-visual::after { content: ""; position: absolute; inset: 0 0 0 auto; z-index: 9; width: 8px; background: var(--signal); box-shadow: -5px 0 0 var(--gold); }
+
+.accent-wash { position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(8, 24, 22, 0.75), rgba(8, 24, 22, 0.12) 40%, rgba(8, 24, 22, 0.92)), linear-gradient(90deg, rgba(23, 107, 98, 0.6), transparent 56%); mix-blend-mode: multiply; }
+
+.accent-meta { position: absolute; top: clamp(26px, 4vh, 52px); left: clamp(28px, 3.4vw, 60px); right: clamp(28px, 3.4vw, 60px); z-index: 6; display: flex; align-items: center; justify-content: space-between; font-size: clamp(7px, 0.55vw, 10px); font-weight: 800; letter-spacing: 0.16em; animation: fadeDown 650ms 520ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.accent-meta span:last-child { display: flex; align-items: center; gap: 8px; }
+.accent-meta i { width: 7px; height: 7px; border-radius: 50%; background: var(--signal-bright); box-shadow: 0 0 0 5px rgba(103, 198, 183, 0.2); animation: livePulse 1.6s ease-in-out infinite; }
+
+.accent-hero { position: absolute; top: 17%; left: clamp(30px, 4vw, 72px); z-index: 6; width: 80%; }
+.accent-hero > p { margin: 0 0 clamp(13px, 1.8vh, 23px); color: var(--signal-bright); font-size: clamp(7px, 0.62vw, 11px); font-weight: 800; letter-spacing: 0.17em; text-transform: uppercase; animation: copyRises 700ms 620ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.accent-hero h1 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(42px, 4.8vw, 87px); font-weight: 400; letter-spacing: -0.06em; line-height: 0.84; text-shadow: 0 7px 30px rgba(0,0,0,0.42); animation: titleCutsIn 900ms 680ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.accent-hero h1 em { color: var(--signal-bright); font-style: italic; }
+
+.listen-mode { display: flex; align-items: center; gap: 8px; width: fit-content; max-width: 100%; margin-top: clamp(22px, 3.4vh, 42px); padding: 8px 10px; border: 1px solid rgba(242,235,220,0.42); background: rgba(8,24,22,0.52); backdrop-filter: blur(10px); font-size: clamp(6px, 0.48vw, 9px); font-weight: 800; letter-spacing: 0.1em; animation: copyRises 700ms 850ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.listen-mode span { color: var(--signal-bright); }
+.listen-mode i { color: var(--gold); font-style: normal; }
+
+.sound-wave { position: absolute; right: -2%; top: 37%; z-index: 4; display: flex; align-items: center; gap: 6px; width: 58%; height: 18%; opacity: 0.62; transform: rotate(-8deg); }
+.sound-wave i { display: block; flex: 1; height: 42%; min-width: 2px; border-radius: 100px; background: var(--signal-bright); box-shadow: 0 0 14px rgba(103,198,183,0.42); animation: waveform 1.35s ease-in-out infinite alternate; transform-origin: center; }
+.sound-wave i:nth-child(3n) { height: 86%; animation-delay: -0.42s; }
+.sound-wave i:nth-child(4n) { height: 58%; animation-delay: -0.78s; }
+.sound-wave i:nth-child(5n) { height: 100%; animation-delay: -0.18s; }
+.sound-wave i:nth-child(7n) { height: 28%; animation-delay: -0.96s; }
+
+.accent-inset { position: absolute; right: 6%; bottom: 7%; z-index: 6; width: clamp(128px, 11vw, 198px); aspect-ratio: 4 / 3; margin: 0; overflow: hidden; border: 5px solid #f2ebdc; background: #173c37; box-shadow: 0 18px 50px rgba(0,0,0,0.33); transform: rotate(2.5deg); animation: warningDrops 700ms 1080ms cubic-bezier(0.34,1.56,0.64,1) both; }
+.accent-inset img { object-fit: cover; }
+.accent-inset figcaption { position: absolute; right: 5px; bottom: 5px; z-index: 2; padding: 5px 7px; color: #f2ebdc; background: rgba(8,24,22,0.82); font-size: 6px; font-weight: 800; letter-spacing: 0.12em; }
+
+.practice-card { position: absolute; left: clamp(28px, 3.5vw, 62px); bottom: 6%; z-index: 6; width: clamp(210px, 19vw, 340px); padding: 13px 15px; color: var(--ink); background: var(--gold); box-shadow: 9px 9px 0 var(--signal); animation: copyRises 700ms 980ms cubic-bezier(0.22,1,0.36,1) both; }
+.practice-card > p, .practice-card > small { margin: 0; font-size: clamp(6px,0.48vw,9px); font-weight: 900; letter-spacing: 0.14em; }
+.practice-card > div { display: flex; align-items: end; gap: 9px; margin: 4px 0 7px; }
+.practice-card strong { font-family: Georgia,"Times New Roman",serif; font-size: clamp(34px,3vw,54px); font-weight: 400; line-height: 0.8; }
+.practice-card > div span { padding-bottom: 2px; font-size: clamp(7px,0.56vw,10px); font-weight: 900; letter-spacing: 0.08em; }
+.practice-card ul { display: flex; flex-wrap: wrap; gap: 4px; margin: 7px 0 0; padding: 0; list-style: none; }
+.practice-card li { padding: 4px 6px; border: 1px solid rgba(23,22,18,0.36); font-size: clamp(5px,0.43vw,8px); font-weight: 800; letter-spacing: 0.08em; }
+
+.accent-panel { position: relative; z-index: 2; display: grid; grid-template-rows: auto auto auto 1fr auto auto; min-width: 0; height: 100%; padding: clamp(26px,4vh,53px) clamp(36px,4vw,72px) clamp(22px,3.3vh,42px); overflow: hidden; background: linear-gradient(rgba(23,107,98,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(23,107,98,0.045) 1px, transparent 1px), #e9efe7; background-size: 30px 30px; }
+.accent-panel::before { content: "03"; position: absolute; right: -0.06em; top: 6%; z-index: -1; color: rgba(23,107,98,0.065); font-family: Georgia,"Times New Roman",serif; font-size: clamp(210px,25vw,450px); letter-spacing: -0.12em; line-height: 0.7; }
+.accent-panel::after { content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0.13; pointer-events: none; background-image: radial-gradient(rgba(23,22,18,0.2) 0.5px, transparent 0.65px); background-size: 5px 5px; }
+
+.accent-header { display: flex; align-items: center; justify-content: space-between; animation: fadeDown 650ms 240ms cubic-bezier(0.22,1,0.36,1) both; }
+.accent-heading { display: flex; align-items: end; justify-content: space-between; gap: 18px; padding: clamp(15px,2.2vh,28px) 0 clamp(11px,1.6vh,21px); animation: copyRises 700ms 340ms cubic-bezier(0.22,1,0.36,1) both; }
+.accent-heading p { margin: 0 0 6px; color: var(--signal); font-size: clamp(7px,0.54vw,10px); font-weight: 900; letter-spacing: 0.16em; white-space: nowrap; }
+.accent-heading p span { display: inline-grid; place-items: center; width: 24px; height: 24px; margin-right: 9px; border: 1px solid currentColor; border-radius: 50%; letter-spacing: 0; }
+.accent-heading h2 { margin: 0; font-family: Georgia,"Times New Roman",serif; font-size: clamp(32px,3.25vw,59px); font-weight: 400; letter-spacing: -0.055em; line-height: 0.88; text-align: right; }
+.accent-heading h2 em { color: var(--signal); font-weight: 400; }
+
+.accent-stage-tabs { display: grid; grid-template-columns: repeat(4,1fr); border-top: 1px solid rgba(23,22,18,0.24); border-bottom: 1px solid rgba(23,22,18,0.24); animation: copyRises 700ms 430ms cubic-bezier(0.22,1,0.36,1) both; }
+.accent-stage-tabs button { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-width: 0; padding: clamp(10px,1.4vh,17px) 10px clamp(11px,1.5vh,19px); border: 0; border-right: 1px solid rgba(23,22,18,0.14); background: transparent; cursor: pointer; text-align: left; transition: color 220ms ease, background-color 220ms ease; }
+.accent-stage-tabs button:last-child { border-right: 0; }
+.accent-stage-tabs button span { color: var(--muted); font-family: var(--font-geist-mono),monospace; font-size: 7px; letter-spacing: 0.1em; }
+.accent-stage-tabs button b { overflow: hidden; font-size: clamp(7px,0.62vw,11px); letter-spacing: 0.09em; text-overflow: ellipsis; text-transform: uppercase; }
+.accent-stage-tabs button i { position: absolute; inset: auto 0 -1px; height: 3px; background: var(--signal); transform: scaleX(0); transform-origin: left; transition: transform 320ms cubic-bezier(0.22,1,0.36,1); }
+.accent-stage-tabs button:hover { background: rgba(23,107,98,0.08); }
+.accent-stage-tabs button.active { color: var(--signal); background: rgba(23,107,98,0.07); }
+.accent-stage-tabs button.active span { color: var(--signal); }
+.accent-stage-tabs button.active i { transform: scaleX(1); }
+
+.accent-stage-content { display: grid; grid-template-columns: minmax(160px,0.78fr) minmax(260px,1.4fr); gap: clamp(25px,2.8vw,50px); align-content: center; min-height: 0; padding: clamp(14px,2.2vh,28px) 0 clamp(11px,1.6vh,21px); animation: stageChanges 520ms cubic-bezier(0.22,1,0.36,1) both; }
+.accent-stage-content > div > p { margin: 0 0 clamp(7px,1vh,13px); color: var(--signal); font-size: clamp(7px,0.53vw,10px); font-weight: 900; letter-spacing: 0.16em; text-transform: uppercase; }
+.accent-stage-content h3 { margin: 0; font-family: Georgia,"Times New Roman",serif; font-size: clamp(25px,2.35vw,43px); font-weight: 400; letter-spacing: -0.04em; line-height: 0.96; white-space: pre-line; }
+.accent-stage-content > p { margin: 0; color: #46544f; font-size: clamp(10px,0.83vw,15px); line-height: 1.55; text-wrap: pretty; }
+
+.accent-takeaway { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 13px; min-height: clamp(50px,6.4vh,78px); padding: 8px 10px 8px 17px; color: #f2ebdc; background: #102825; box-shadow: inset 4px 0 0 var(--signal-bright); animation: copyRises 700ms 660ms cubic-bezier(0.22,1,0.36,1) both; }
+.accent-takeaway > span { color: var(--signal-bright); font-family: Georgia,"Times New Roman",serif; font-size: clamp(28px,2.7vw,48px); line-height: 1; }
+.accent-takeaway p { margin: 0; font-family: Georgia,"Times New Roman",serif; font-size: clamp(11px,0.95vw,17px); font-style: italic; }
+.accent-takeaway button { display: flex; align-items: center; gap: 11px; padding: 9px 9px 9px 12px; border: 1px solid rgba(242,235,220,0.3); color: #f2ebdc; background: transparent; cursor: pointer; font-size: clamp(6px,0.48vw,9px); font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; transition: color 180ms ease, background-color 180ms ease; }
+.accent-takeaway button i { display: grid; place-items: center; width: 24px; height: 24px; color: #102825; background: var(--signal-bright); font-size: 14px; font-style: normal; transition: transform 180ms ease; }
+.accent-takeaway button:hover { color: #102825; background: #f2ebdc; }
+.accent-takeaway button:hover i { transform: translateX(3px); }
+
+.accent-footer { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; padding-top: clamp(11px,1.5vh,19px); color: var(--muted); font-size: 8px; font-weight: 800; letter-spacing: 0.12em; animation: copyRises 650ms 750ms cubic-bezier(0.22,1,0.36,1) both; }
+.accent-footer > button { justify-self: start; padding: 0; border: 0; color: var(--muted); background: transparent; cursor: pointer; font-size: 8px; font-weight: 800; letter-spacing: 0.12em; }
+.accent-footer > button span { margin-right: 6px; color: var(--signal); font-size: 14px; }
+.accent-footer > p { justify-self: end; margin: 0; }
+.accent-footer kbd { display: inline-grid; place-items: center; width: 20px; height: 18px; margin-right: 4px; border: 1px solid rgba(23,22,18,0.25); font: inherit; }
+.accent-progress { display: flex; align-items: center; gap: 10px; }
+.accent-progress b { color: var(--signal); }
+.accent-progress em { font-style: normal; }
+.accent-progress > span { width: clamp(55px,5vw,90px); height: 1px; background: rgba(23,22,18,0.2); }
+.accent-progress > span i { display: block; width: 75%; height: 100%; background: var(--signal); }
+
+.accent-stage-tabs button:focus-visible,
+.accent-takeaway button:focus-visible,
+.accent-footer button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+.accent-visual .accent-meta,
+.accent-visual .accent-hero,
+.accent-visual .accent-inset,
+.accent-visual .practice-card,
+.accent-panel > * { transition: opacity 180ms ease, filter 180ms ease; }
+.accent-slide.is-switching .accent-meta,
+.accent-slide.is-switching .accent-hero,
+.accent-slide.is-switching .accent-inset,
+.accent-slide.is-switching .practice-card,
+.accent-slide.is-switching .accent-panel > * { opacity: 0; filter: blur(4px); }
+
 .paper-noise {
   position: absolute;
   inset: 0;
@@ -1240,6 +1367,7 @@ button { color: inherit; }
 @keyframes warningDrops { from { opacity: 0; transform: translateY(-30px) rotate(-7deg) scale(1.25); } to { opacity: 1; transform: translateY(0) rotate(2deg) scale(1); } }
 @keyframes sirenSweep { from { transform: rotate(-28deg); } to { transform: rotate(28deg); } }
 @keyframes stageChanges { from { opacity: 0; transform: translateY(16px); filter: blur(4px); } to { opacity: 1; transform: translateY(0); filter: blur(0); } }
+@keyframes waveform { from { transform: scaleY(0.45); opacity: 0.38; } to { transform: scaleY(1); opacity: 1; } }
 
 @media (max-width: 1100px) and (min-aspect-ratio: 4 / 5) {
   .story-slide { grid-template-columns: 41% 59%; }
@@ -1248,6 +1376,11 @@ button { color: inherit; }
   .stage-content { grid-template-columns: minmax(132px, 0.7fr) minmax(245px, 1.55fr); column-gap: 25px; }
   .stage-body { font-size: clamp(9px, 0.84vw, 12px); line-height: 1.47; }
   .warning-card { right: 24px; }
+  .accent-slide { grid-template-columns: 45% 55%; }
+  .accent-panel { padding-inline: 30px; }
+  .accent-heading h2 { font-size: clamp(30px,3.2vw,45px); }
+  .accent-stage-content { grid-template-columns: minmax(132px,0.72fr) minmax(240px,1.4fr); gap: 24px; }
+  .accent-stage-content > p { font-size: clamp(9px,0.82vw,12px); line-height: 1.47; }
 }
 
 @media (max-width: 900px), (max-aspect-ratio: 4 / 5) {
@@ -1326,6 +1459,28 @@ button { color: inherit; }
   .stage-body { font-size: clamp(10px, 2.1vw, 13px); }
   .story-takeaway p { font-size: clamp(11px, 2.6vw, 16px); }
   .story-footer { padding-top: 16px; }
+
+  .accent-slide { display: block; width: 100%; height: auto; min-height: 100svh; overflow: visible; }
+  .accent-visual { width: 100%; height: 42svh; min-height: 330px; }
+  .accent-visual::after { inset: auto 0 0; width: auto; height: 7px; box-shadow: 0 -4px 0 var(--gold); }
+  .accent-visual > img { object-position: center 42%; }
+  .accent-hero { top: 22%; width: 68%; }
+  .accent-hero h1 { font-size: clamp(47px,11vw,76px); }
+  .listen-mode { margin-top: 20px; }
+  .sound-wave { right: 1%; top: 40%; width: 43%; }
+  .practice-card { left: 28px; bottom: 7%; width: 230px; }
+  .accent-inset { right: 5%; bottom: 8%; width: 140px; }
+  .accent-panel { height: auto; min-height: 58svh; padding: 26px 28px 24px; overflow: visible; }
+  .accent-header { margin-bottom: 15px; }
+  .accent-heading { padding-block: 8px 17px; }
+  .accent-heading h2 { font-size: clamp(32px,8vw,50px); }
+  .accent-stage-tabs button { padding-inline: 7px; }
+  .accent-stage-tabs button b { font-size: clamp(7px,2vw,10px); }
+  .accent-stage-content { grid-template-columns: minmax(130px,0.62fr) minmax(260px,1.4fr); min-height: 235px; }
+  .accent-stage-content h3 { font-size: clamp(25px,5.8vw,38px); }
+  .accent-stage-content > p { font-size: clamp(10px,2.1vw,13px); }
+  .accent-takeaway p { font-size: clamp(11px,2.6vw,16px); }
+  .accent-footer { padding-top: 16px; }
 }
 
 @media (max-width: 540px) {
@@ -1358,6 +1513,31 @@ button { color: inherit; }
   .story-takeaway button { grid-column: 1 / -1; justify-content: space-between; }
   .story-footer { grid-template-columns: 1fr auto; }
   .story-footer > p { display: none; }
+
+  .accent-visual { height: 39svh; min-height: 300px; }
+  .accent-meta { top: 20px; left: 20px; right: 20px; }
+  .accent-hero { top: 23%; left: 23px; width: calc(100% - 46px); }
+  .accent-hero h1 { font-size: clamp(41px,12vw,61px); }
+  .accent-hero > p { margin-bottom: 11px; }
+  .listen-mode { gap: 5px; margin-top: 14px; padding: 6px; }
+  .listen-mode span { display: none; }
+  .sound-wave { top: 43%; width: 50%; height: 14%; }
+  .accent-inset { display: none; }
+  .practice-card { left: 22px; bottom: 8%; width: 185px; padding: 9px 10px; box-shadow: 7px 7px 0 var(--signal); }
+  .practice-card strong { font-size: 32px; }
+  .practice-card li:last-child { display: none; }
+  .accent-panel { min-height: 61svh; padding: 22px 20px; }
+  .accent-heading p { display: none; }
+  .accent-heading h2 { margin-right: auto; text-align: left; }
+  .accent-stage-tabs button span { display: none; }
+  .accent-stage-tabs button b { font-size: 7px; letter-spacing: 0.03em; }
+  .accent-stage-content { display: block; min-height: 0; padding: 22px 0; }
+  .accent-stage-content h3 { margin-bottom: 16px; }
+  .accent-stage-content > p { font-size: 11px; line-height: 1.54; }
+  .accent-takeaway { grid-template-columns: auto 1fr; }
+  .accent-takeaway button { grid-column: 1 / -1; justify-content: space-between; }
+  .accent-footer { grid-template-columns: 1fr auto; }
+  .accent-footer > p { display: none; }
 }
 
 @media (max-width: 390px) {
@@ -1450,6 +1630,42 @@ button { color: inherit; }
   .story-takeaway button { grid-column: auto; padding: 4px 5px 4px 7px; font-size: 5px; }
   .story-takeaway button i { width: 17px; height: 17px; }
   .story-footer { display: grid; padding-top: 5px; font-size: 5px; }
+
+  .accent-slide { display: grid; grid-template-columns: 43% 57%; width: 100vw; height: 100svh; min-height: 0; overflow: hidden; }
+  .accent-visual { width: auto; height: 100%; min-height: 0; }
+  .accent-visual::after { inset: 0 0 0 auto; width: 6px; height: auto; box-shadow: -4px 0 0 var(--gold); }
+  .accent-meta { top: 14px; left: 18px; right: 18px; }
+  .accent-hero { top: 19%; left: 22px; width: calc(100% - 44px); }
+  .accent-hero > p { margin-bottom: 9px; font-size: 5px; }
+  .accent-hero h1 { font-size: clamp(33px,5.7vw,51px); }
+  .listen-mode { margin-top: 10px; padding: 5px; font-size: 5px; }
+  .sound-wave { right: 0; top: 43%; width: 48%; height: 13%; }
+  .practice-card { left: 20px; bottom: 8%; width: 145px; padding: 7px 8px; }
+  .practice-card > p, .practice-card > small { font-size: 4px; }
+  .practice-card > div { margin-block: 2px 4px; }
+  .practice-card strong { font-size: 24px; }
+  .practice-card > div span { font-size: 5px; }
+  .practice-card ul { margin-top: 4px; }
+  .practice-card li { padding: 2px 3px; font-size: 4px; }
+  .accent-inset { display: none; }
+  .accent-panel { height: 100%; min-height: 0; padding: 14px 21px 12px; overflow: hidden; }
+  .accent-header { margin: 0; }
+  .accent-heading { padding: 5px 0 7px; }
+  .accent-heading p { display: block; font-size: 5px; }
+  .accent-heading p span { width: 17px; height: 17px; }
+  .accent-heading h2 { margin-left: auto; font-size: clamp(23px,3.4vw,32px); text-align: right; }
+  .accent-stage-tabs button { padding: 6px; }
+  .accent-stage-tabs button b { font-size: 6px; }
+  .accent-stage-content { display: grid; grid-template-columns: minmax(98px,0.7fr) minmax(210px,1.45fr); min-height: 0; padding: 7px 0; gap: 17px; }
+  .accent-stage-content > div > p { margin-bottom: 4px; font-size: 5px; }
+  .accent-stage-content h3 { margin: 0; font-size: clamp(19px,2.5vw,26px); }
+  .accent-stage-content > p { font-size: clamp(6.5px,0.84vw,8px); line-height: 1.34; }
+  .accent-takeaway { display: grid; grid-template-columns: auto 1fr auto; min-height: 37px; padding: 5px 6px 5px 10px; }
+  .accent-takeaway > span { font-size: 27px; }
+  .accent-takeaway p { font-size: 8px; }
+  .accent-takeaway button { grid-column: auto; padding: 4px 5px 4px 7px; font-size: 5px; }
+  .accent-takeaway button i { width: 17px; height: 17px; }
+  .accent-footer { display: grid; padding-top: 5px; font-size: 5px; }
 }
 
 @media (max-height: 700px) and (min-width: 901px) {
@@ -1459,6 +1675,8 @@ button { color: inherit; }
   .eyebrow { margin-bottom: 11px; }
   .thai-stamp { width: 76px; height: 76px; right: calc(64% - 38px); }
   .thai-stamp span { font-size: 21px; }
+  .accent-hero h1 { font-size: clamp(38px,4.3vw,66px); }
+  .accent-stage-content > p { line-height: 1.43; }
 }
 
 @media (prefers-reduced-motion: reduce) {

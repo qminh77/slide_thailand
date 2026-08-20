@@ -71,3 +71,22 @@ test("includes the complete interactive O-U-C-A reflection on slide two", async 
   assert.match(page, /story-language-switcher/);
   assert.match(page, /document\.documentElement\.lang = htmlLanguage\[language\]/);
 });
+
+test("includes the multilingual active-listening reflection on slide three", async () => {
+  const page = await readFile(new URL("../app/page.tsx", import.meta.url), "utf8");
+  assert.match(page, /accentStages: Record<Language, StoryStage\[\]>/);
+  assert.match(page, /accentCopy: Record<Language, AccentCopy>/);
+  assert.match(page, /different accents and intonations/);
+  assert.match(page, /cross-border teamwork/);
+  assert.match(page, /30 minutes each week/);
+  assert.match(page, /multinational IT teams/);
+  assert.match(page, /Cùng ngôn ngữ/);
+  assert.match(page, /kỹ năng giao tiếp có thể quan trọng/);
+  assert.match(page, /ภาษาเดียวกัน/);
+  assert.match(page, /ทีมไอทีข้ามชาติ/);
+  assert.match(page, /journey-10-classroom\.webp/);
+  assert.match(page, /journey-02-team-talk\.webp/);
+  assert.match(page, /sound-wave/);
+  assert.match(page, /goToSlide\(3\)/);
+  assert.match(page, /currentSlide === 3/);
+});

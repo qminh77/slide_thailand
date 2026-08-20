@@ -70,6 +70,43 @@ type StoryCopy = {
   slideProgress: string;
   explore: string;
   transitionBack: string;
+  nextSlide: string;
+};
+
+type AccentCopy = {
+  slideAria: string;
+  visualAria: string;
+  imageAlt: string;
+  insetAlt: string;
+  fieldNote: string;
+  signal: string;
+  heroKicker: string;
+  sameLanguage: string;
+  differentRhythm: string;
+  listenMode: string;
+  focus: string;
+  adapt: string;
+  clarify: string;
+  weeklyPlan: string;
+  minutes: string;
+  perWeek: string;
+  accentRegions: string;
+  regionIndia: string;
+  regionPhilippines: string;
+  regionSEA: string;
+  backToSlide: string;
+  reflectionCycle: string;
+  globalEnglish: string;
+  listenBeyond: string;
+  theTextbook: string;
+  stagesAria: string;
+  next: string;
+  restart: string;
+  back: string;
+  slideProgress: string;
+  explore: string;
+  transitionForward: string;
+  transitionBack: string;
 };
 
 const copy: Record<Language, SlideCopy> = {
@@ -443,6 +480,7 @@ const storyCopy: Record<Language, StoryCopy> = {
     slideProgress: "Tiến trình slide",
     explore: "KHÁM PHÁ",
     transitionBack: "Quay lại · Nhật ký Thái Lan",
+    nextSlide: "Tiếp · Lắng nghe toàn cầu",
   },
   th: {
     slideAria: "ประเทศไทย — สไลด์ 2 จาก 4",
@@ -471,6 +509,7 @@ const storyCopy: Record<Language, StoryCopy> = {
     slideProgress: "ความคืบหน้าของสไลด์",
     explore: "สำรวจ",
     transitionBack: "กลับสู่ · บันทึกประเทศไทย",
+    nextSlide: "ถัดไป · การฟังระดับโลก",
   },
   en: {
     slideAria: "Thailand — slide 2 of 4",
@@ -499,6 +538,232 @@ const storyCopy: Record<Language, StoryCopy> = {
     slideProgress: "Slide progress",
     explore: "EXPLORE",
     transitionBack: "Back to · Thailand field notes",
+    nextSlide: "Next · Listening globally",
+  },
+};
+
+const accentStages: Record<Language, StoryStage[]> = {
+  vi: [
+    {
+      id: "observe",
+      number: "01",
+      label: "Quan sát",
+      kicker: "Tín hiệu chưa quen",
+      title: "Cùng ngôn ngữ.\nKhác nhịp điệu.",
+      body: "Trong thời gian học tập tại Thái Lan, chúng tôi gặp phải một rào cản giao tiếp nhỏ. Dù có nền tảng tiếng Anh khá vững, chúng tôi vẫn khó hiểu các giọng và ngữ điệu khác nhau trong bài giảng cũng như hội thoại. Ban đầu, cả nhóm phải tập trung rất nhiều mới có thể theo kịp.",
+      cue: "Biết từ vựng chưa chắc đã nghe được mọi giọng nói.",
+    },
+    {
+      id: "understand",
+      number: "02",
+      label: "Thấu hiểu",
+      kicker: "Tiếng Anh toàn cầu",
+      title: "Nghe vượt ra ngoài\ngiáo trình.",
+      body: "Chúng tôi nhận ra rằng tiếng Anh trong môi trường toàn cầu không phải lúc nào cũng giống tiếng Anh trong giáo trình. Mỗi nền văn hóa tự nhiên mang theo một giọng nói và ngữ điệu khác nhau. Để giao tiếp hiệu quả, chúng ta cần sự linh hoạt, thái độ cởi mở và kỹ năng lắng nghe chủ động.",
+      cue: "Khác biệt về giọng nói là dấu ấn văn hóa, không phải lỗi giao tiếp.",
+    },
+    {
+      id: "connect",
+      number: "03",
+      label: "Kết nối",
+      kicker: "Bối cảnh ngành IT",
+      title: "Mã nguồn kết nối.\nLắng nghe phối hợp.",
+      body: "Với sinh viên IT, làm việc nhóm xuyên biên giới, họp trực tuyến và hợp tác với đối tác quốc tế ngày càng phổ biến. Chỉ có kỹ năng kỹ thuật là chưa đủ. Nếu không thể hiểu các giọng tiếng Anh khác nhau, khả năng giao tiếp và phối hợp nhóm sẽ giảm đáng kể. Trải nghiệm này cho chúng tôi thấy kỹ năng ngôn ngữ gắn chặt với giao tiếp liên văn hóa.",
+      cue: "Trong một đội ngũ toàn cầu, nghe đúng cũng quan trọng như viết đúng mã.",
+    },
+    {
+      id: "apply",
+      number: "04",
+      label: "Vận dụng",
+      kicker: "Kế hoạch 30 phút",
+      title: "Luyện tai nghe.\nMở rộng thế giới.",
+      body: "Từ trải nghiệm này, chúng tôi dự định dành khoảng 30 phút mỗi tuần để nghe video công nghệ và podcast của những người nói với nhiều giọng khác nhau, đặc biệt từ Ấn Độ, Philippines và Đông Nam Á. Chúng tôi cũng sẽ luyện tiếng Anh thực tế qua các hội nghị công nghệ quốc tế và livestream trên YouTube, Discord. Sau cùng, chúng tôi tin rằng khi làm việc trong các nhóm IT đa quốc gia, kỹ năng giao tiếp có thể quan trọng không kém kỹ năng kỹ thuật.",
+      cue: "30 phút mỗi tuần để biến giọng lạ thành tín hiệu quen.",
+    },
+  ],
+  th: [
+    {
+      id: "observe",
+      number: "01",
+      label: "สังเกต",
+      kicker: "สัญญาณที่ยังไม่คุ้นเคย",
+      title: "ภาษาเดียวกัน\nแต่จังหวะต่างกัน",
+      body: "ระหว่างที่ศึกษาอยู่ในประเทศไทย เราพบอุปสรรคเล็ก ๆ ด้านการสื่อสาร แม้จะมีพื้นฐานภาษาอังกฤษที่ดี แต่เรายังเข้าใจสำเนียงและน้ำเสียงที่หลากหลายในชั้นเรียนและบทสนทนาได้ยาก ในช่วงแรก เราต้องตั้งใจฟังอย่างมากเพื่อให้ตามเนื้อหาได้ทัน",
+      cue: "การรู้คำศัพท์ ไม่ได้หมายความว่าจะฟังเข้าใจทุกสำเนียง",
+    },
+    {
+      id: "understand",
+      number: "02",
+      label: "เข้าใจ",
+      kicker: "ภาษาอังกฤษระดับโลก",
+      title: "ฟังให้ไกลกว่า\nในตำรา",
+      body: "เราได้เรียนรู้ว่า ภาษาอังกฤษในสภาพแวดล้อมระดับโลกไม่ได้ฟังเหมือนภาษาอังกฤษในตำราเสมอไป แต่ละวัฒนธรรมนำสำเนียงและน้ำเสียงที่แตกต่างกันมาโดยธรรมชาติ การสื่อสารอย่างมีประสิทธิภาพจึงต้องอาศัยความยืดหยุ่น ทัศนคติที่เปิดกว้าง และทักษะการฟังอย่างตั้งใจ",
+      cue: "สำเนียงที่ต่างกันคือร่องรอยของวัฒนธรรม ไม่ใช่ความผิดพลาด",
+    },
+    {
+      id: "connect",
+      number: "03",
+      label: "เชื่อมโยง",
+      kicker: "โลกการทำงานด้านไอที",
+      title: "โค้ดสร้างระบบ\nการฟังสร้างทีม",
+      body: "สำหรับนักศึกษาไอที การทำงานข้ามประเทศ การประชุมออนไลน์ และการร่วมงานกับพันธมิตรต่างชาติกลายเป็นเรื่องปกติมากขึ้น ทักษะทางเทคนิคเพียงอย่างเดียวไม่เพียงพอ หากเราไม่เข้าใจสำเนียงที่แตกต่าง การสื่อสารและการทำงานเป็นทีมจะมีประสิทธิภาพลดลงมาก ประสบการณ์นี้ทำให้เห็นว่า ทักษะภาษาสัมพันธ์โดยตรงกับการสื่อสารข้ามวัฒนธรรม",
+      cue: "ในทีมระดับโลก การฟังให้เข้าใจสำคัญพอ ๆ กับการเขียนโค้ดให้ถูกต้อง",
+    },
+    {
+      id: "apply",
+      number: "04",
+      label: "นำไปใช้",
+      kicker: "แผนฝึก 30 นาที",
+      title: "ฝึกการฟัง\nเปิดโลกการทำงาน",
+      body: "จากประสบการณ์นี้ เราวางแผนใช้เวลาประมาณ 30 นาทีต่อสัปดาห์ ฟังวิดีโอเทคโนโลยีและพอดแคสต์จากผู้พูดที่มีสำเนียงหลากหลาย โดยเฉพาะจากอินเดีย ฟิลิปปินส์ และเอเชียตะวันออกเฉียงใต้ เราจะฝึกภาษาอังกฤษในสถานการณ์จริงผ่านงานประชุมเทคโนโลยีนานาชาติและไลฟ์สตรีมบน YouTube กับ Discord ท้ายที่สุด เราเชื่อว่าในทีมไอทีข้ามชาติ ทักษะการสื่อสารสำคัญได้ไม่แพ้ทักษะทางเทคนิค",
+      cue: "30 นาทีต่อสัปดาห์ เพื่อเปลี่ยนสำเนียงที่ไม่คุ้นเคยให้เป็นสัญญาณที่เข้าใจได้",
+    },
+  ],
+  en: [
+    {
+      id: "observe",
+      number: "01",
+      label: "Observe",
+      kicker: "The unfamiliar signal",
+      title: "Same language.\nDifferent rhythm.",
+      body: "During our time studying in Thailand, we faced a small communication barrier. Even with a solid foundation in English, we found it difficult to understand different accents and intonations during lectures and conversations. At first, we had to concentrate hard just to keep up.",
+      cue: "Knowing the words did not guarantee hearing every voice.",
+    },
+    {
+      id: "understand",
+      number: "02",
+      label: "Understand",
+      kicker: "Global English",
+      title: "Listen beyond\nthe textbook.",
+      body: "We learned that English in a global environment doesn’t always sound like the English in textbooks. Different cultures naturally bring different accents. To communicate effectively, we need flexibility, an open attitude, and active listening skills.",
+      cue: "An accent is a mark of culture, not a communication flaw.",
+    },
+    {
+      id: "connect",
+      number: "03",
+      label: "Connect",
+      kicker: "The IT context",
+      title: "Code connects systems.\nListening connects teams.",
+      body: "For IT students, cross-border teamwork, online meetings, and working with international partners are becoming increasingly common. Technical skills alone are not enough. If we cannot understand different accents, communication and teamwork can become much less effective. This showed us that language skills are closely connected to cross-cultural communication.",
+      cue: "In a global team, hearing well matters as much as coding well.",
+    },
+    {
+      id: "apply",
+      number: "04",
+      label: "Apply",
+      kicker: "The 30-minute plan",
+      title: "Train the ear.\nExpand the world.",
+      body: "From this experience, we plan to spend about 30 minutes each week listening to tech videos and podcasts from speakers with different accents, especially from India, the Philippines, and Southeast Asia. We also plan to practice real-world English by participating in international tech conferences and livestreams on platforms like YouTube and Discord. Ultimately, we believe that when working in multinational IT teams, communication skills can be just as important as technical skills.",
+      cue: "Thirty minutes a week can turn unfamiliar accents into familiar signals.",
+    },
+  ],
+};
+
+const accentCopy: Record<Language, AccentCopy> = {
+  vi: {
+    slideAria: "Thái Lan — slide 3 trên 4",
+    visualAria: "Sinh viên tập trung lắng nghe trong lớp học tại Thái Lan",
+    imageAlt: "Sinh viên quốc tế lắng nghe bài giảng tại Thái Lan",
+    insetAlt: "Nhóm sinh viên sau một hoạt động học tập công nghệ",
+    fieldNote: "BANGKOK · GHI CHÉP 03",
+    signal: "TÍN HIỆU TRỰC TIẾP",
+    heroKicker: "Rào cản không nằm trong từ vựng",
+    sameLanguage: "CÙNG NGÔN NGỮ.",
+    differentRhythm: "KHÁC NHỊP ĐIỆU.",
+    listenMode: "CHẾ ĐỘ LẮNG NGHE",
+    focus: "TẬP TRUNG",
+    adapt: "THÍCH NGHI",
+    clarify: "LÀM RÕ",
+    weeklyPlan: "KẾ HOẠCH LUYỆN TẬP",
+    minutes: "30",
+    perWeek: "PHÚT / TUẦN",
+    accentRegions: "GIỌNG ƯU TIÊN",
+    regionIndia: "ẤN ĐỘ",
+    regionPhilippines: "PHILIPPINES",
+    regionSEA: "ĐÔNG NAM Á",
+    backToSlide: "Quay lại slide 2",
+    reflectionCycle: "LẮNG NGHE CHỦ ĐỘNG",
+    globalEnglish: "TIẾNG ANH TOÀN CẦU",
+    listenBeyond: "Nghe vượt ra ngoài",
+    theTextbook: "giáo trình.",
+    stagesAria: "Các bước suy ngẫm về giao tiếp",
+    next: "Tiếp ·",
+    restart: "Xem lại",
+    back: "SLIDE 02",
+    slideProgress: "Tiến trình slide",
+    explore: "KHÁM PHÁ",
+    transitionForward: "Tiếp theo · Cùng ngôn ngữ, khác nhịp điệu",
+    transitionBack: "Quay lại · Đi đúng làn",
+  },
+  th: {
+    slideAria: "ประเทศไทย — สไลด์ 3 จาก 4",
+    visualAria: "นักเรียนตั้งใจฟังในชั้นเรียนที่ประเทศไทย",
+    imageAlt: "นักเรียนนานาชาติกำลังฟังการบรรยายในประเทศไทย",
+    insetAlt: "กลุ่มนักเรียนหลังทำกิจกรรมด้านเทคโนโลยี",
+    fieldNote: "กรุงเทพฯ · บันทึก 03",
+    signal: "สัญญาณสด",
+    heroKicker: "อุปสรรคไม่ได้อยู่ที่คำศัพท์",
+    sameLanguage: "ภาษาเดียวกัน",
+    differentRhythm: "แต่จังหวะต่างกัน",
+    listenMode: "โหมดการฟัง",
+    focus: "ตั้งใจ",
+    adapt: "ปรับตัว",
+    clarify: "ถามให้ชัด",
+    weeklyPlan: "แผนการฝึก",
+    minutes: "30",
+    perWeek: "นาที / สัปดาห์",
+    accentRegions: "สำเนียงเป้าหมาย",
+    regionIndia: "อินเดีย",
+    regionPhilippines: "ฟิลิปปินส์",
+    regionSEA: "เอเชียตะวันออกเฉียงใต้",
+    backToSlide: "กลับไปสไลด์ 2",
+    reflectionCycle: "การฟังอย่างตั้งใจ",
+    globalEnglish: "ภาษาอังกฤษระดับโลก",
+    listenBeyond: "ฟังให้ไกลกว่า",
+    theTextbook: "ในตำรา",
+    stagesAria: "ขั้นตอนการสะท้อนคิดด้านการสื่อสาร",
+    next: "ถัดไป ·",
+    restart: "เริ่มใหม่",
+    back: "สไลด์ 02",
+    slideProgress: "ความคืบหน้าของสไลด์",
+    explore: "สำรวจ",
+    transitionForward: "ถัดไป · ภาษาเดียวกัน แต่จังหวะต่างกัน",
+    transitionBack: "ย้อนกลับ · อยู่ในเลนที่ถูกต้อง",
+  },
+  en: {
+    slideAria: "Thailand — slide 3 of 4",
+    visualAria: "Students listening closely during a lecture in Thailand",
+    imageAlt: "International students listening during a lecture in Thailand",
+    insetAlt: "A student team after a technology learning activity",
+    fieldNote: "BANGKOK · FIELD NOTE 03",
+    signal: "LIVE SIGNAL",
+    heroKicker: "The barrier was not vocabulary",
+    sameLanguage: "SAME LANGUAGE.",
+    differentRhythm: "DIFFERENT RHYTHM.",
+    listenMode: "LISTENING MODE",
+    focus: "FOCUS",
+    adapt: "ADAPT",
+    clarify: "CLARIFY",
+    weeklyPlan: "PRACTICE PLAN",
+    minutes: "30",
+    perWeek: "MIN / WEEK",
+    accentRegions: "ACCENTS TO TRAIN",
+    regionIndia: "INDIA",
+    regionPhilippines: "PHILIPPINES",
+    regionSEA: "SOUTHEAST ASIA",
+    backToSlide: "Back to slide 2",
+    reflectionCycle: "ACTIVE LISTENING",
+    globalEnglish: "GLOBAL ENGLISH",
+    listenBeyond: "Listen beyond",
+    theTextbook: "the textbook.",
+    stagesAria: "Communication reflection stages",
+    next: "Next ·",
+    restart: "Restart",
+    back: "SLIDE 02",
+    slideProgress: "Slide progress",
+    explore: "EXPLORE",
+    transitionForward: "Up next · Same language, different rhythm",
+    transitionBack: "Back to · The right lane",
   },
 };
 
@@ -513,10 +778,10 @@ const htmlLanguage: Record<Language, string> = { vi: "vi", th: "th", en: "en" };
 export default function Home() {
   const [language, setLanguage] = useState<Language>("vi");
   const [switching, setSwitching] = useState(false);
-  const [currentSlide, setCurrentSlide] = useState<1 | 2>(1);
+  const [currentSlide, setCurrentSlide] = useState<1 | 2 | 3>(1);
   const [activeStage, setActiveStage] = useState(0);
   const [transitionPhase, setTransitionPhase] = useState<TransitionPhase>("idle");
-  const [transitionTarget, setTransitionTarget] = useState<1 | 2 | null>(null);
+  const [transitionTarget, setTransitionTarget] = useState<1 | 2 | 3 | null>(null);
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const [galleryPage, setGalleryPage] = useState(0);
   const slideRef = useRef<HTMLElement>(null);
@@ -526,6 +791,9 @@ export default function Home() {
   const storyText = storyCopy[language];
   const stages = storyStages[language];
   const stage = stages[activeStage];
+  const accentText = accentCopy[language];
+  const listeningStages = accentStages[language];
+  const listeningStage = listeningStages[activeStage];
   const selectedItem = selectedIndex === null ? null : galleryItems[selectedIndex];
   const transitioning = transitionPhase !== "idle";
   const galleryPageCount = Math.ceil(galleryItems.length / 9);
@@ -576,7 +844,7 @@ export default function Home() {
     }, 180);
   }, [language, switching]);
 
-  const goToSlide = useCallback((nextSlide: 1 | 2) => {
+  const goToSlide = useCallback((nextSlide: 1 | 2 | 3) => {
     if (transitioning || nextSlide === currentSlide) return;
     setTransitionTarget(nextSlide);
     setTransitionPhase("enter");
@@ -584,7 +852,7 @@ export default function Home() {
       window.setTimeout(() => {
         setTransitionPhase("hold");
         setCurrentSlide(nextSlide);
-        if (nextSlide === 2) setActiveStage(0);
+        if (nextSlide === 2 || nextSlide === 3) setActiveStage(0);
       }, 680),
       window.setTimeout(() => setTransitionPhase("exit"), 780),
       window.setTimeout(() => {
@@ -638,9 +906,27 @@ export default function Home() {
         return;
       }
 
+      if (currentSlide === 2) {
+        if (event.key === "ArrowLeft" && activeStage === 0) {
+          event.preventDefault();
+          goToSlide(1);
+        } else if (event.key === "ArrowLeft") {
+          event.preventDefault();
+          selectStage(activeStage - 1);
+        }
+        if ((event.key === "ArrowRight" || event.key === " ") && activeStage === 3) {
+          event.preventDefault();
+          goToSlide(3);
+        } else if (event.key === "ArrowRight" || event.key === " ") {
+          event.preventDefault();
+          selectStage(activeStage + 1);
+        }
+        return;
+      }
+
       if (event.key === "ArrowLeft" && activeStage === 0) {
         event.preventDefault();
-        goToSlide(1);
+        goToSlide(2);
       } else if (event.key === "ArrowLeft") {
         event.preventDefault();
         selectStage(activeStage - 1);
@@ -656,10 +942,87 @@ export default function Home() {
 
   const transitionCurtain = (
     <div className={`transition-curtain ${transitionPhase}`} aria-hidden="true">
-      <span className="curtain-number">{transitionTarget === 1 ? "01" : "02"}</span>
-      <p>{transitionTarget === 1 ? storyText.transitionBack : text.next}</p>
+      <span className="curtain-number">{String(transitionTarget ?? currentSlide).padStart(2, "0")}</span>
+      <p>{transitionTarget === 1 ? storyText.transitionBack : transitionTarget === 2 && currentSlide === 3 ? accentText.transitionBack : transitionTarget === 3 ? accentText.transitionForward : text.next}</p>
     </div>
   );
+
+  if (currentSlide === 3) {
+    return (
+      <main className="presentation-shell">
+        <section className={`accent-slide ${switching ? "is-switching" : ""}`} ref={slideRef} aria-label={accentText.slideAria}>
+          <aside className="accent-visual" aria-label={accentText.visualAria}>
+            <Image src="/images/journey-10-classroom.webp" alt={accentText.imageAlt} fill priority sizes="(max-width: 900px) 100vw, 48vw" />
+            <div className="accent-wash" aria-hidden="true" />
+            <div className="accent-meta"><span>{accentText.fieldNote}</span><span><i /> {accentText.signal}</span></div>
+
+            <div className="sound-wave" aria-hidden="true">
+              <i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i />
+            </div>
+
+            <div className="accent-hero">
+              <p>{accentText.heroKicker}</p>
+              <h1>{accentText.sameLanguage}<br /><em>{accentText.differentRhythm}</em></h1>
+              <div className="listen-mode"><span>{accentText.listenMode}</span><b>{accentText.focus}</b><i>→</i><b>{accentText.adapt}</b><i>→</i><b>{accentText.clarify}</b></div>
+            </div>
+
+            <figure className="accent-inset">
+              <Image src="/images/journey-02-team-talk.webp" alt={accentText.insetAlt} fill sizes="190px" />
+              <figcaption>IT × CULTURE</figcaption>
+            </figure>
+
+            <div className="practice-card">
+              <p>{accentText.weeklyPlan}</p>
+              <div><strong>{accentText.minutes}</strong><span>{accentText.perWeek}</span></div>
+              <small>{accentText.accentRegions}</small>
+              <ul><li>{accentText.regionIndia}</li><li>{accentText.regionPhilippines}</li><li>{accentText.regionSEA}</li></ul>
+            </div>
+          </aside>
+
+          <article className="accent-panel">
+            <header className="accent-header">
+              <button className="story-brand" type="button" onClick={() => goToSlide(2)} aria-label={accentText.backToSlide}><span className="brand-mark">TH</span><span>FIELD NOTES</span></button>
+              <div className="story-tools">
+                <span>{accentText.reflectionCycle}</span>
+                <div className="story-language-switcher" aria-label={text.language}>
+                  {languages.map((item) => <button className={language === item.id ? "active" : ""} key={item.id} type="button" onClick={() => changeLanguage(item.id)} aria-label={item.longLabel} aria-pressed={language === item.id}>{item.label}</button>)}
+                </div>
+                <button className="story-fullscreen" type="button" onClick={enterFullscreen} aria-label={text.fullscreen} title={text.fullscreen}>⛶</button>
+              </div>
+            </header>
+
+            <div className="accent-heading"><p><span>03</span> {accentText.globalEnglish}</p><h2>{accentText.listenBeyond}<br /><em>{accentText.theTextbook}</em></h2></div>
+
+            <nav className="accent-stage-tabs" aria-label={accentText.stagesAria}>
+              {listeningStages.map((item, index) => (
+                <button key={item.id} type="button" className={index === activeStage ? "active" : ""} onClick={() => selectStage(index)} aria-current={index === activeStage ? "step" : undefined}>
+                  <span>{item.number}</span><b>{item.label}</b><i />
+                </button>
+              ))}
+            </nav>
+
+            <section className="accent-stage-content" key={`${language}-${listeningStage.id}`} aria-live="polite">
+              <div><p>{listeningStage.kicker}</p><h3>{listeningStage.title}</h3></div>
+              <p>{listeningStage.body}</p>
+            </section>
+
+            <div className="accent-takeaway">
+              <span aria-hidden="true">≈</span><p>{listeningStage.cue}</p>
+              <button type="button" onClick={() => selectStage(activeStage + 1)}>{activeStage === listeningStages.length - 1 ? accentText.restart : `${accentText.next} ${listeningStages[activeStage + 1].label}`}<i aria-hidden="true">→</i></button>
+            </div>
+
+            <footer className="accent-footer">
+              <button type="button" onClick={() => goToSlide(2)}><span>←</span> {accentText.back}</button>
+              <nav className="accent-progress" aria-label={accentText.slideProgress}><b>03</b><span><i /></span><em>04</em></nav>
+              <p><kbd>←</kbd><kbd>→</kbd> {accentText.explore}</p>
+            </footer>
+          </article>
+
+          {transitionCurtain}
+        </section>
+      </main>
+    );
+  }
 
   if (currentSlide === 2) {
     return (
@@ -715,7 +1078,7 @@ export default function Home() {
 
             <div className="story-takeaway">
               <span aria-hidden="true">“</span><p>{stage.cue}</p>
-              <button type="button" onClick={() => selectStage(activeStage + 1)}>{activeStage === stages.length - 1 ? storyText.restart : `${storyText.next} ${stages[activeStage + 1].label}`}<i aria-hidden="true">→</i></button>
+              <button type="button" onClick={() => activeStage === stages.length - 1 ? goToSlide(3) : selectStage(activeStage + 1)}>{activeStage === stages.length - 1 ? storyText.nextSlide : `${storyText.next} ${stages[activeStage + 1].label}`}<i aria-hidden="true">→</i></button>
             </div>
 
             <footer className="story-footer">
