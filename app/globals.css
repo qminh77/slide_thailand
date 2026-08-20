@@ -632,7 +632,7 @@ button { color: inherit; }
 .accent-stage-tabs button.active span { color: var(--signal); }
 .accent-stage-tabs button.active i { transform: scaleX(1); }
 
-.accent-stage-content { display: grid; grid-template-columns: minmax(160px,0.78fr) minmax(260px,1.4fr); gap: clamp(25px,2.8vw,50px); align-content: center; min-height: 0; padding: clamp(14px,2.2vh,28px) 0 clamp(11px,1.6vh,21px); animation: stageChanges 520ms cubic-bezier(0.22,1,0.36,1) both; }
+.accent-stage-content { display: grid; grid-template-columns: minmax(160px,0.78fr) minmax(260px,1.4fr); gap: clamp(25px,2.8vw,50px); align-content: start; min-height: 0; padding: clamp(20px,3vh,38px) 0 clamp(11px,1.6vh,21px); animation: stageChanges 520ms cubic-bezier(0.22,1,0.36,1) both; }
 .accent-stage-content > div > p { margin: 0 0 clamp(7px,1vh,13px); color: var(--signal); font-size: clamp(7px,0.53vw,10px); font-weight: 900; letter-spacing: 0.16em; text-transform: uppercase; }
 .accent-stage-content h3 { margin: 0; font-family: Georgia,"Times New Roman",serif; font-size: clamp(25px,2.35vw,43px); font-weight: 400; letter-spacing: -0.04em; line-height: 0.96; white-space: pre-line; }
 .accent-stage-content > p { margin: 0; color: #46544f; font-size: clamp(10px,0.83vw,15px); line-height: 1.55; text-wrap: pretty; }

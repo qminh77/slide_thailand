@@ -121,6 +121,7 @@ test("uses language-aware typography guards for translated slide copy", async ()
   assert.match(styles, /tbl-slide\[data-language="vi"\]/);
   assert.match(styles, /tbl-slide\[data-language="th"\]/);
   assert.match(styles, /intro-slide\[data-language="th"\]/);
+  assert.match(styles, /\.accent-stage-content \{[^}]*align-content: start/s);
   assert.match(styles, /text-wrap: balance/);
   assert.match(styles, /overflow-wrap: anywhere/);
 });
