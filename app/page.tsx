@@ -42,17 +42,46 @@ type StoryStage = {
   cue: string;
 };
 
+type StoryCopy = {
+  slideAria: string;
+  filmAria: string;
+  fieldNote: string;
+  recording: string;
+  moment: string;
+  wrong: string;
+  lane: string;
+  vietnam: string;
+  keepRight: string;
+  thailand: string;
+  keepLeft: string;
+  policeWarning: string;
+  ticketAvoided: string;
+  filmCaption: string;
+  backToSlide: string;
+  reflectionCycle: string;
+  cultureInMotion: string;
+  fourTurns: string;
+  oneLesson: string;
+  stagesAria: string;
+  next: string;
+  restart: string;
+  back: string;
+  slideProgress: string;
+  explore: string;
+  transitionBack: string;
+};
+
 const copy: Record<Language, SlideCopy> = {
   vi: {
     eyebrow: "Nhật ký hành trình · Bangkok 2026",
     country: "THÁI LAN",
     title: "Một hành trình.\nNgàn nhịp sống.",
     description: "Học hỏi, khám phá và lớn lên cùng nhau — được kể lại qua những khoảnh khắc thật nhất.",
-    action: "Xem 11 khoảnh khắc",
+    action: "Xem đủ 24 khoảnh khắc",
     language: "Chọn ngôn ngữ",
     fullscreen: "Trình chiếu toàn màn hình",
     next: "Tiếp theo · Chuyện đi nhầm làn",
-    galleryTitle: "11 KHOẢNH KHẮC",
+    galleryTitle: "24 KHOẢNH KHẮC",
     galleryHint: "Chạm vào ảnh để xem câu chuyện",
     close: "Đóng thư viện",
     previous: "Khoảnh khắc trước",
@@ -63,11 +92,11 @@ const copy: Record<Language, SlideCopy> = {
     country: "ประเทศไทย",
     title: "หนึ่งการเดินทาง\nพันจังหวะชีวิต",
     description: "เรียนรู้ ออกสำรวจ และเติบโตไปด้วยกัน — ผ่านช่วงเวลาจริงที่เราอยากจดจำ",
-    action: "ชม 11 ช่วงเวลา",
+    action: "ชมครบ 24 ช่วงเวลา",
     language: "เลือกภาษา",
     fullscreen: "นำเสนอแบบเต็มหน้าจอ",
     next: "ถัดไป · เรื่องราวเมื่อปั่นผิดเลน",
-    galleryTitle: "11 ช่วงเวลา",
+    galleryTitle: "24 ช่วงเวลา",
     galleryHint: "แตะภาพเพื่อเปิดเรื่องราว",
     close: "ปิดแกลเลอรี",
     previous: "ช่วงเวลาก่อนหน้า",
@@ -78,11 +107,11 @@ const copy: Record<Language, SlideCopy> = {
     country: "THAILAND",
     title: "One journey.\nA thousand rhythms.",
     description: "Learning, exploring and growing together — told through the moments that felt most real.",
-    action: "Explore 11 moments",
+    action: "Explore all 24 moments",
     language: "Choose language",
     fullscreen: "Present in fullscreen",
     next: "Up next · The wrong-lane story",
-    galleryTitle: "11 MOMENTS",
+    galleryTitle: "24 MOMENTS",
     galleryHint: "Tap a frame to open its story",
     close: "Close gallery",
     previous: "Previous moment",
@@ -172,44 +201,209 @@ const galleryItems: GalleryItem[] = [
   },
 ];
 
-const storyStages: StoryStage[] = [
-  {
-    id: "observe",
-    number: "01",
-    label: "Observe",
-    kicker: "The close call",
-    title: "Wrong lane.\nRight lesson.",
-    body: "During our trip to Thailand, my group had a mild “heart attack” moment. Out of our Vietnamese habit of keeping to the right, we were happily cycling straight into oncoming traffic. Suddenly, a police officer pulled us over. He gave us a strict scolding in rapid-fire Thai, and we just froze. Because of the language barrier, all we could do was stand there with awkward, apologetic smiles. But seeing our completely clueless and guilty faces, his stern expression softened. He let out a sigh, let us off with a warning instead of a ticket, and kindly pointed us to the correct lane.",
-    cue: "A familiar reflex became a foreign mistake.",
+const storyStages: Record<Language, StoryStage[]> = {
+  vi: [
+    {
+      id: "observe",
+      number: "01",
+      label: "Quan sát",
+      kicker: "Khoảnh khắc thót tim",
+      title: "Sai làn.\nĐúng bài học.",
+      body: "Trong chuyến đi Thái Lan, cả nhóm tôi đã có một phen “đau tim” nhẹ. Theo thói quen ở Việt Nam là đi bên phải, chúng tôi vô tư đạp xe thẳng vào dòng xe ngược chiều. Bất ngờ, một cảnh sát yêu cầu cả nhóm dừng lại. Chú nghiêm khắc nhắc nhở bằng một tràng tiếng Thái rất nhanh, còn chúng tôi chỉ biết đứng sững. Vì bất đồng ngôn ngữ, cả nhóm chỉ có thể cười gượng, thành thật nhận lỗi. Nhưng khi nhìn thấy những gương mặt vừa ngơ ngác vừa áy náy, vẻ nghiêm nghị của chú dịu xuống. Chú thở dài, chỉ cảnh cáo thay vì phạt và tận tình hướng dẫn chúng tôi sang đúng làn đường.",
+      cue: "Một phản xạ quen thuộc đã trở thành sai lầm ở nơi xa lạ.",
+    },
+    {
+      id: "understand",
+      number: "02",
+      label: "Thấu hiểu",
+      kicker: "Tín hiệu giữa con người",
+      title: "Sự đồng cảm\nkhông cần phiên dịch.",
+      body: "Sự việc này giúp tôi nhận ra rằng khác biệt văn hóa thường nằm trong những thói quen rất đời thường, như hướng lưu thông. Quan trọng hơn, tôi hiểu rằng ngay cả trong một tình huống căng thẳng với lực lượng chức năng, khi ngôn ngữ nói trở thành rào cản, thái độ chân thành, nụ cười nhận lỗi và một chút đồng cảm giữa người với người chính là ngôn ngữ chung hiệu quả nhất để xoa dịu tình hình.",
+      cue: "Sự chân thành đã vượt qua rào cản ngôn ngữ.",
+    },
+    {
+      id: "connect",
+      number: "03",
+      label: "Kết nối",
+      kicker: "Vượt khỏi cung đường",
+      title: "Môi trường mới\nviết lại thói quen cũ.",
+      body: "Nhìn rộng hơn, câu chuyện này rất giống khi chúng ta bước vào một môi trường học tập hoặc làm việc mới. Nếu cứng nhắc áp dụng những thói quen cũ, ta rất dễ “đi ngược chiều” với quy tắc của nơi mới. Vì vậy, khả năng quan sát, thích nghi và thái độ khiêm tốn khi mắc lỗi cũng quan trọng không kém năng lực chuyên môn hay kỹ thuật.",
+      cue: "Hãy thích nghi trước khi thói quen cũ đưa ta lệch hướng.",
+    },
+    {
+      id: "apply",
+      number: "04",
+      label: "Vận dụng",
+      kicker: "Nguyên tắc mới",
+      title: "Chuẩn bị trước.\nTự tin tiến bước.",
+      body: "Từ trải nghiệm vừa hồi hộp vừa buồn cười ấy, tôi đặt ra một nguyên tắc mới cho bản thân: luôn tìm hiểu những luật lệ và nét văn hóa cơ bản trước khi bước vào một môi trường mới. Tôi cũng chủ động học vài câu địa phương đơn giản như “Xin lỗi” và “Cảm ơn”. Tôi tin rằng một tư duy cởi mở cùng sự chuẩn bị cẩn thận sẽ giúp chúng ta luôn đi “đúng làn”, dù ở bất cứ đâu.",
+      cue: "Tìm hiểu. Lắng nghe. Thích nghi. Luôn đi đúng làn.",
+    },
+  ],
+  th: [
+    {
+      id: "observe",
+      number: "01",
+      label: "สังเกต",
+      kicker: "ช่วงเวลาที่ใจแทบหยุดเต้น",
+      title: "ผิดเลน\nแต่ได้บทเรียน",
+      body: "ระหว่างทริปที่ประเทศไทย กลุ่มของเรามีช่วงเวลาที่ใจแทบหยุดเต้น ด้วยความเคยชินจากเวียดนามที่ขับชิดขวา เราจึงปั่นจักรยานเข้าไปหารถที่สวนมาอย่างสบายใจ จู่ ๆ ตำรวจก็เรียกให้หยุด เขาตักเตือนเราอย่างเคร่งขรึมด้วยภาษาไทยที่รวดเร็ว ส่วนพวกเราก็ได้แต่ยืนนิ่ง เพราะอุปสรรคทางภาษา เราทำได้เพียงยิ้มอย่างเก้อเขินและแสดงท่าทีขอโทษ เมื่อเห็นสีหน้าที่ทั้งงุนงงและรู้สึกผิดของเรา แววตาเข้มงวดของเขาก็อ่อนลง เขาถอนหายใจ ตักเตือนแทนการออกใบสั่ง และชี้ทางไปยังเลนที่ถูกต้องให้อย่างใจดี",
+      cue: "ความเคยชินเดิม กลายเป็นความผิดพลาดในสถานที่ใหม่",
+    },
+    {
+      id: "understand",
+      number: "02",
+      label: "เข้าใจ",
+      kicker: "ภาษาสากลของมนุษย์",
+      title: "ความเห็นอกเห็นใจ\nไม่ต้องมีคำแปล",
+      body: "เหตุการณ์นี้ทำให้ฉันตระหนักว่า ความแตกต่างทางวัฒนธรรมมักซ่อนอยู่ในพฤติกรรมธรรมดาในชีวิตประจำวัน เช่น ทิศทางการจราจร ที่สำคัญกว่านั้น ฉันได้เรียนรู้ว่าแม้จะอยู่ในสถานการณ์ตึงเครียดกับเจ้าหน้าที่ และภาษาพูดกลายเป็นอุปสรรค ท่าทีที่จริงใจ รอยยิ้มที่แสดงความขอโทษ และความเห็นอกเห็นใจกันเล็กน้อย ก็สามารถเป็นภาษาสากลที่ดีที่สุดในการคลี่คลายสถานการณ์",
+      cue: "ความจริงใจเดินทางข้ามกำแพงภาษาได้",
+    },
+    {
+      id: "connect",
+      number: "03",
+      label: "เชื่อมโยง",
+      kicker: "ไกลกว่าบนถนน",
+      title: "สถานที่ใหม่\nเปลี่ยนความเคยชินเดิม",
+      body: "เมื่อมองให้กว้างขึ้น เรื่องนี้คล้ายกับการก้าวเข้าสู่สภาพแวดล้อมการทำงานหรือการเรียนแห่งใหม่ หากเรายึดติดและนำความเคยชินเดิมมาใช้ เราอาจ “สวนทาง” กับกฎของสถานที่ใหม่ได้ง่าย ดังนั้นทักษะการสังเกต ความสามารถในการปรับตัว และความถ่อมตนเมื่อทำผิด จึงสำคัญไม่แพ้ความสามารถทางวิชาชีพหรือด้านเทคนิค",
+      cue: "ปรับตัวก่อนที่ความเคยชินเดิมจะพาเราออกนอกเส้นทาง",
+    },
+    {
+      id: "apply",
+      number: "04",
+      label: "นำไปใช้",
+      kicker: "กฎข้อใหม่",
+      title: "เตรียมตัวก่อน\nแล้วก้าวต่ออย่างมั่นใจ",
+      body: "จากประสบการณ์ที่ทั้งน่าตื่นเต้นและชวนขำ ฉันตั้งกฎใหม่ให้ตัวเองว่า ต้องศึกษากฎหมายพื้นฐานและวัฒนธรรมก่อนเข้าสู่สภาพแวดล้อมใหม่เสมอ ฉันยังพยายามเรียนรู้คำท้องถิ่นง่าย ๆ เช่น “ขอโทษ” และ “ขอบคุณ” ฉันเชื่อว่าความคิดที่เปิดกว้างและการเตรียมตัวอย่างรอบคอบ จะช่วยให้เราอยู่ใน “เลนที่ถูกต้อง” ได้ไม่ว่าจะไปที่ใด",
+      cue: "ศึกษา รับฟัง ปรับตัว และอยู่ในเลนที่ถูกต้อง",
+    },
+  ],
+  en: [
+    {
+      id: "observe",
+      number: "01",
+      label: "Observe",
+      kicker: "The close call",
+      title: "Wrong lane.\nRight lesson.",
+      body: "During our trip to Thailand, my group had a mild “heart attack” moment. Out of our Vietnamese habit of keeping to the right, we were happily cycling straight into oncoming traffic. Suddenly, a police officer pulled us over. He gave us a strict scolding in rapid-fire Thai, and we just froze. Because of the language barrier, all we could do was stand there with awkward, apologetic smiles. But seeing our completely clueless and guilty faces, his stern expression softened. He let out a sigh, let us off with a warning instead of a ticket, and kindly pointed us to the correct lane.",
+      cue: "A familiar reflex became a foreign mistake.",
+    },
+    {
+      id: "understand",
+      number: "02",
+      label: "Understand",
+      kicker: "The human signal",
+      title: "Empathy needs\nno translation.",
+      body: "This incident helped me realize that cultural differences are often found in everyday habits, like traffic directions. More importantly, I learned that even in a stressful situation with law enforcement, when spoken language is a barrier, a sincere attitude, an apologetic smile, and a bit of human empathy become the best universal language to de-escalate the situation.",
+      cue: "Sincerity crossed the language barrier.",
+    },
+    {
+      id: "connect",
+      number: "03",
+      label: "Connect",
+      kicker: "Beyond the road",
+      title: "New places rewrite\nold reflexes.",
+      body: "Looking at the bigger picture, this is a lot like stepping into a new work or study environment. If we rigidly apply our old habits, we can easily go “against traffic” with the rules of the new place. That’s why observation skills, adaptability, and a humble attitude when making mistakes are just as crucial as our professional or technical abilities.",
+      cue: "Adapt before old habits steer you off course.",
+    },
+    {
+      id: "apply",
+      number: "04",
+      label: "Apply",
+      kicker: "The new rule",
+      title: "Prepare first.\nThen move freely.",
+      body: "From that nerve-wracking but hilarious experience, I set a new personal rule: always research the basic laws and culture before entering any new environment. Also, I make sure to learn a few basic local phrases like “Sorry” and “Thank you.” I believe that an open mindset and careful preparation will help us stay in the “right lane” no matter where we go.",
+      cue: "Research. Listen. Adapt. Stay in the right lane.",
+    },
+  ],
+};
+
+const storyCopy: Record<Language, StoryCopy> = {
+  vi: {
+    slideAria: "Thái Lan — slide 2 trên 4",
+    filmAria: "Cảnh đạp xe ban đêm tại Thái Lan",
+    fieldNote: "BANGKOK · GHI CHÉP 02",
+    recording: "GHI",
+    moment: "Một khoảnh khắc thót tim",
+    wrong: "SAI",
+    lane: "LÀN.",
+    vietnam: "VIỆT NAM",
+    keepRight: "GIỮ PHẢI",
+    thailand: "THÁI LAN",
+    keepLeft: "GIỮ TRÁI",
+    policeWarning: "CẢNH CÁO\nTỪ CẢNH SÁT",
+    ticketAvoided: "KHÔNG BỊ\nPHẠT",
+    filmCaption: "MỘT LẦN ĐI SAI. MỘT BÀI HỌC NHỚ MÃI.",
+    backToSlide: "Quay lại slide 1",
+    reflectionCycle: "CHU TRÌNH SUY NGẪM",
+    cultureInMotion: "VĂN HÓA TRONG CHUYỂN ĐỘNG",
+    fourTurns: "Bốn chặng.",
+    oneLesson: "Một bài học.",
+    stagesAria: "Các bước suy ngẫm",
+    next: "Tiếp ·",
+    restart: "Xem lại",
+    back: "QUAY LẠI",
+    slideProgress: "Tiến trình slide",
+    explore: "KHÁM PHÁ",
+    transitionBack: "Quay lại · Nhật ký Thái Lan",
   },
-  {
-    id: "understand",
-    number: "02",
-    label: "Understand",
-    kicker: "The human signal",
-    title: "Empathy needs\nno translation.",
-    body: "This incident helped me realize that cultural differences are often found in everyday habits, like traffic directions. More importantly, I learned that even in a stressful situation with law enforcement, when spoken language is a barrier, a sincere attitude, an apologetic smile, and a bit of human empathy become the best universal language to de-escalate the situation.",
-    cue: "Sincerity crossed the language barrier.",
+  th: {
+    slideAria: "ประเทศไทย — สไลด์ 2 จาก 4",
+    filmAria: "ภาพปั่นจักรยานยามค่ำคืนในประเทศไทย",
+    fieldNote: "กรุงเทพฯ · บันทึก 02",
+    recording: "บันทึก",
+    moment: "ช่วงเวลาที่ใจแทบหยุดเต้น",
+    wrong: "ผิด",
+    lane: "เลน",
+    vietnam: "เวียดนาม",
+    keepRight: "ชิดขวา",
+    thailand: "ประเทศไทย",
+    keepLeft: "ชิดซ้าย",
+    policeWarning: "คำเตือน\nจากตำรวจ",
+    ticketAvoided: "ไม่ถูก\nปรับ",
+    filmCaption: "เลี้ยวผิดหนึ่งครั้ง บทเรียนที่จำไม่ลืม",
+    backToSlide: "กลับไปสไลด์ 1",
+    reflectionCycle: "วงจรการสะท้อนคิด",
+    cultureInMotion: "วัฒนธรรมระหว่างการเดินทาง",
+    fourTurns: "สี่ช่วงคิด",
+    oneLesson: "หนึ่งบทเรียน",
+    stagesAria: "ขั้นตอนการสะท้อนคิด",
+    next: "ถัดไป ·",
+    restart: "เริ่มใหม่",
+    back: "ย้อนกลับ",
+    slideProgress: "ความคืบหน้าของสไลด์",
+    explore: "สำรวจ",
+    transitionBack: "กลับสู่ · บันทึกประเทศไทย",
   },
-  {
-    id: "connect",
-    number: "03",
-    label: "Connect",
-    kicker: "Beyond the road",
-    title: "New places rewrite\nold reflexes.",
-    body: "Looking at the bigger picture, this is a lot like stepping into a new work or study environment. If we rigidly apply our old habits, we can easily go “against traffic” with the rules of the new place. That’s why observation skills, adaptability, and a humble attitude when making mistakes are just as crucial as our professional or technical abilities.",
-    cue: "Adapt before old habits steer you off course.",
+  en: {
+    slideAria: "Thailand — slide 2 of 4",
+    filmAria: "Cycling through Thailand at night",
+    fieldNote: "BANGKOK · FIELD NOTE 02",
+    recording: "REC",
+    moment: "A mild heart-attack moment",
+    wrong: "WRONG",
+    lane: "LANE.",
+    vietnam: "VIETNAM",
+    keepRight: "KEEP RIGHT",
+    thailand: "THAILAND",
+    keepLeft: "KEEP LEFT",
+    policeWarning: "POLICE\nWARNING",
+    ticketAvoided: "TICKET\nAVOIDED",
+    filmCaption: "ONE WRONG TURN. ONE LASTING LESSON.",
+    backToSlide: "Back to slide 1",
+    reflectionCycle: "REFLECTION CYCLE",
+    cultureInMotion: "CULTURE IN MOTION",
+    fourTurns: "Four turns.",
+    oneLesson: "One lesson.",
+    stagesAria: "Reflection stages",
+    next: "Next ·",
+    restart: "Restart",
+    back: "BACK",
+    slideProgress: "Slide progress",
+    explore: "EXPLORE",
+    transitionBack: "Back to · Thailand field notes",
   },
-  {
-    id: "apply",
-    number: "04",
-    label: "Apply",
-    kicker: "The new rule",
-    title: "Prepare first.\nThen move freely.",
-    body: "From that nerve-wracking but hilarious experience, I set a new personal rule: always research the basic laws and culture before entering any new environment. Also, I make sure to learn a few basic local phrases like “Sorry” and “Thank you.” I believe that an open mindset and careful preparation will help us stay in the “right lane” no matter where we go.",
-    cue: "Research. Listen. Adapt. Stay in the right lane.",
-  },
-];
+};
 
 const languages: { id: Language; label: string; longLabel: string }[] = [
   { id: "vi", label: "VI", longLabel: "Tiếng Việt" },
@@ -229,7 +423,9 @@ export default function Home() {
   const slideRef = useRef<HTMLElement>(null);
   const touchStartX = useRef<number | null>(null);
   const text = copy[language];
-  const stage = storyStages[activeStage];
+  const storyText = storyCopy[language];
+  const stages = storyStages[language];
+  const stage = stages[activeStage];
   const selectedItem = selectedIndex === null ? null : galleryItems[selectedIndex];
 
   useEffect(() => {
@@ -240,8 +436,8 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
-    document.documentElement.lang = currentSlide === 2 ? "en" : htmlLanguage[language];
-  }, [currentSlide, language]);
+    document.documentElement.lang = htmlLanguage[language];
+  }, [language]);
 
   useEffect(() => {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -283,7 +479,7 @@ export default function Home() {
   }, [currentSlide, transitioning]);
 
   const selectStage = useCallback((index: number) => {
-    setActiveStage((index + storyStages.length) % storyStages.length);
+    setActiveStage((index + 4) % 4);
   }, []);
 
   const moveGallery = useCallback((direction: -1 | 1) => {
@@ -345,44 +541,50 @@ export default function Home() {
   const transitionCurtain = (
     <div className={`transition-curtain ${transitioning ? "active" : ""}`} aria-hidden="true">
       <span className="curtain-number">{currentSlide === 1 ? "02" : "01"}</span>
-      <p>{currentSlide === 1 ? text.next : "Back to · Thailand field notes"}</p>
+      <p>{currentSlide === 1 ? text.next : storyText.transitionBack}</p>
     </div>
   );
 
   if (currentSlide === 2) {
     return (
       <main className="presentation-shell">
-        <section className="story-slide" ref={slideRef} aria-label="Thailand — slide 2 of 4">
-          <div className="story-film" aria-label="Cycling through Thailand at night">
+        <section className={`story-slide ${switching ? "is-switching" : ""}`} ref={slideRef} aria-label={storyText.slideAria}>
+          <div className="story-film" aria-label={storyText.filmAria}>
             <video autoPlay muted loop playsInline preload="metadata" poster="/images/memory-ride-poster.webp"><source src="/images/memory-ride.mp4" type="video/mp4" /></video>
             <div className="film-wash" aria-hidden="true" />
             <div className="lane-lines" aria-hidden="true"><i /><i /><i /><i /></div>
 
-            <div className="film-meta"><span>BANGKOK · FIELD NOTE 02</span><span className="recording"><i /> REC</span></div>
+            <div className="film-meta"><span>{storyText.fieldNote}</span><span className="recording"><i /> {storyText.recording}</span></div>
 
             <div className="film-title">
-              <p><span>!</span> A mild heart-attack moment</p>
-              <h1>WRONG<br /><em>LANE.</em></h1>
+              <p><span>!</span> {storyText.moment}</p>
+              <h1>{storyText.wrong}<br /><em>{storyText.lane}</em></h1>
               <div className="direction-note">
-                <span>VIETNAM</span><b>KEEP RIGHT</b><i>→</i>
-                <span>THAILAND</span><b>KEEP LEFT</b><i>←</i>
+                <span>{storyText.vietnam}</span><b>{storyText.keepRight}</b><i>→</i>
+                <span>{storyText.thailand}</span><b>{storyText.keepLeft}</b><i>←</i>
               </div>
             </div>
 
-            <div className="warning-card" aria-hidden="true"><span className="warning-light"><i /></span><b>POLICE<br />WARNING</b><small>TICKET<br />AVOIDED</small></div>
-            <p className="film-caption"><span>13.7563° N</span><span>100.5018° E</span><b>ONE WRONG TURN. ONE LASTING LESSON.</b></p>
+            <div className="warning-card" aria-hidden="true"><span className="warning-light"><i /></span><b>{storyText.policeWarning}</b><small>{storyText.ticketAvoided}</small></div>
+            <p className="film-caption"><span>13.7563° N</span><span>100.5018° E</span><b>{storyText.filmCaption}</b></p>
           </div>
 
           <article className="story-panel">
             <header className="story-header">
-              <button className="story-brand" type="button" onClick={() => goToSlide(1)} aria-label="Back to slide 1"><span className="brand-mark">TH</span><span>FIELD NOTES</span></button>
-              <div className="story-tools"><span>REFLECTION CYCLE</span><button className="story-fullscreen" type="button" onClick={enterFullscreen} aria-label="Present in fullscreen" title="Present in fullscreen">⛶</button></div>
+              <button className="story-brand" type="button" onClick={() => goToSlide(1)} aria-label={storyText.backToSlide}><span className="brand-mark">TH</span><span>FIELD NOTES</span></button>
+              <div className="story-tools">
+                <span>{storyText.reflectionCycle}</span>
+                <div className="story-language-switcher" aria-label={text.language}>
+                  {languages.map((item) => <button className={language === item.id ? "active" : ""} key={item.id} type="button" onClick={() => changeLanguage(item.id)} aria-label={item.longLabel} aria-pressed={language === item.id}>{item.label}</button>)}
+                </div>
+                <button className="story-fullscreen" type="button" onClick={enterFullscreen} aria-label={text.fullscreen} title={text.fullscreen}>⛶</button>
+              </div>
             </header>
 
-            <div className="story-heading"><p><span>02</span> CULTURE IN MOTION</p><h2>Four turns.<br /><em>One lesson.</em></h2></div>
+            <div className="story-heading"><p><span>02</span> {storyText.cultureInMotion}</p><h2>{storyText.fourTurns}<br /><em>{storyText.oneLesson}</em></h2></div>
 
-            <nav className="stage-tabs" aria-label="Reflection stages">
-              {storyStages.map((item, index) => (
+            <nav className="stage-tabs" aria-label={storyText.stagesAria}>
+              {stages.map((item, index) => (
                 <button key={item.id} type="button" className={index === activeStage ? "active" : ""} onClick={() => selectStage(index)} aria-current={index === activeStage ? "step" : undefined}>
                   <span>{item.number}</span><b>{item.label}</b><i />
                 </button>
@@ -397,13 +599,13 @@ export default function Home() {
 
             <div className="story-takeaway">
               <span aria-hidden="true">“</span><p>{stage.cue}</p>
-              <button type="button" onClick={() => selectStage(activeStage + 1)}>{activeStage === storyStages.length - 1 ? "Restart" : `Next · ${storyStages[activeStage + 1].label}`}<i aria-hidden="true">→</i></button>
+              <button type="button" onClick={() => selectStage(activeStage + 1)}>{activeStage === stages.length - 1 ? storyText.restart : `${storyText.next} ${stages[activeStage + 1].label}`}<i aria-hidden="true">→</i></button>
             </div>
 
             <footer className="story-footer">
-              <button type="button" onClick={() => goToSlide(1)}><span>←</span> BACK</button>
-              <nav className="story-progress" aria-label="Slide progress"><b>02</b><span><i /></span><em>04</em></nav>
-              <p><kbd>←</kbd><kbd>→</kbd> EXPLORE</p>
+              <button type="button" onClick={() => goToSlide(1)}><span>←</span> {storyText.back}</button>
+              <nav className="story-progress" aria-label={storyText.slideProgress}><b>02</b><span><i /></span><em>04</em></nav>
+              <p><kbd>←</kbd><kbd>→</kbd> {storyText.explore}</p>
             </footer>
           </article>
 
