@@ -59,4 +59,14 @@ test("includes the complete interactive O-U-C-A reflection on slide two", async 
   assert.match(page, /memory-ride\.mp4/);
   assert.match(page, /aria-current/);
   assert.match(page, /activeStage/);
+  assert.match(page, /Quan sát/);
+  assert.match(page, /Thấu hiểu/);
+  assert.match(page, /Một phản xạ quen thuộc/);
+  assert.match(page, /สังเกต/);
+  assert.match(page, /ความเห็นอกเห็นใจ/);
+  assert.match(page, /กำแพงภาษา/);
+  assert.match(page, /storyCopy: Record<Language, StoryCopy>/);
+  assert.match(page, /storyStages: Record<Language, StoryStage\[\]>/);
+  assert.match(page, /story-language-switcher/);
+  assert.match(page, /document\.documentElement\.lang = htmlLanguage\[language\]/);
 });
