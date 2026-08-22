@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 type Language = "vi" | "th" | "en";
 type StoryStageId = "observe" | "understand" | "connect" | "apply";
+type TransitionPhase = "idle" | "enter" | "hold" | "exit";
 type LocalizedText = Record<Language, string>;
 
 type GalleryItem = {
@@ -121,83 +122,179 @@ const copy: Record<Language, SlideCopy> = {
 
 const galleryItems: GalleryItem[] = [
   {
-    id: "alley",
+    id: "bangkok-alley",
     kind: "video",
-    src: "/images/memory-walk.mp4",
-    poster: "/images/memory-walk-poster.webp",
+    src: "/images/journey-23-bangkok-alley.mp4",
+    poster: "/images/journey-23-bangkok-alley-poster.webp",
     label: "BKK · 01",
     caption: { vi: "Đi sâu vào Bangkok, nơi mỗi con ngõ đều có một nhịp sống riêng.", th: "เดินลึกเข้าไปในกรุงเทพฯ ที่ทุกตรอกมีจังหวะชีวิตของตัวเอง", en: "Into Bangkok, where every alley moves to its own rhythm." },
   },
   {
     id: "crowd",
     kind: "image",
-    src: "/images/memory-crowd.webp",
+    src: "/images/journey-05-crowd.webp",
     label: "TOGETHER · 02",
     caption: { vi: "Một tập thể, nhiều câu chuyện — và một khung hình thật đông vui.", th: "ผู้คนมากมาย หลายเรื่องราว ในภาพเดียวที่เต็มไปด้วยความสุข", en: "One community, many stories, captured in one joyful frame." },
   },
   {
-    id: "stage",
+    id: "team-talk",
     kind: "image",
-    src: "/images/memory-stage.webp",
-    label: "LEARN · 03",
-    caption: { vi: "Những giờ học mới, trong một không gian và nền văn hóa mới.", th: "บทเรียนใหม่ ในพื้นที่และวัฒนธรรมใหม่", en: "New lessons, inside a new place and culture." },
-  },
-  {
-    id: "arrival",
-    kind: "image",
-    src: "/images/memory-passport-stack.webp",
-    label: "ARRIVAL · 04",
-    caption: { vi: "Những con dấu đầu tiên mở ra một hành trình còn rất nhiều điều phía trước.", th: "ตราประทับแรก เปิดการเดินทางที่ยังมีอีกมากให้ค้นพบ", en: "The first stamps opened a journey with so much still ahead." },
-  },
-  {
-    id: "exchange",
-    kind: "image",
-    src: "/images/memory-event.webp",
-    label: "AFTER HOURS · 05",
-    caption: { vi: "Sau mỗi hoạt động là một lần chúng tôi hiểu nhau hơn.", th: "หลังทุกกิจกรรม เราเข้าใจกันมากขึ้นอีกนิด", en: "After every activity, we understood one another a little more." },
-  },
-  {
-    id: "ride",
-    kind: "video",
-    src: "/images/memory-ride.mp4",
-    poster: "/images/memory-ride-poster.webp",
-    label: "IN MOTION · 06",
-    caption: { vi: "Bangkok về đêm — đẹp, lạ, và có một làn đường phải nhớ.", th: "กรุงเทพฯ ยามค่ำคืน — สวย แปลกใหม่ และมีเลนหนึ่งที่ต้องจดจำ", en: "Bangkok after dark — beautiful, unfamiliar, and one lane to remember." },
+    src: "/images/journey-02-team-talk.webp",
+    label: "SHARE · 03",
+    caption: { vi: "Một buổi chia sẻ mở ra rất nhiều góc nhìn mới.", th: "ช่วงเวลาแบ่งปันที่เปิดมุมมองใหม่มากมาย", en: "A shared conversation opened many new points of view." },
   },
   {
     id: "meal",
     kind: "image",
-    src: "/images/memory-meal.webp",
-    label: "TASTE · 07",
+    src: "/images/journey-03-meal.webp",
+    label: "TASTE · 04",
     caption: { vi: "Một bữa ăn giản dị trở thành cuộc trò chuyện đáng nhớ.", th: "มื้ออาหารธรรมดา กลายเป็นบทสนทนาที่น่าจดจำ", en: "A simple meal became a conversation worth remembering." },
   },
   {
-    id: "van",
+    id: "friends-mentor",
     kind: "image",
-    src: "/images/memory-van-team.webp",
-    label: "FRIENDS · 08",
-    caption: { vi: "Đi đâu không quan trọng bằng việc chúng tôi đã đi cùng nhau.", th: "จุดหมายไม่สำคัญเท่ากับการที่เราได้เดินทางไปด้วยกัน", en: "The destination mattered less than travelling there together." },
+    src: "/images/journey-04-friends-mentor.webp",
+    label: "CONNECT · 05",
+    caption: { vi: "Những người bạn mới khiến một nơi xa lạ trở nên gần gũi.", th: "เพื่อนใหม่ทำให้สถานที่แปลกหน้ารู้สึกใกล้ชิดขึ้น", en: "New friends made an unfamiliar place feel close." },
   },
   {
-    id: "rooftop",
+    id: "ride",
+    kind: "video",
+    src: "/images/journey-22-night-ride.mp4",
+    poster: "/images/journey-22-night-ride-poster.webp",
+    label: "IN MOTION · 06",
+    caption: { vi: "Bangkok về đêm — đẹp, lạ, và có một làn đường phải nhớ.", th: "กรุงเทพฯ ยามค่ำคืน — สวย แปลกใหม่ และมีเลนหนึ่งที่ต้องจดจำ", en: "Bangkok after dark — beautiful, unfamiliar, and one lane to remember." },
+  },
+  {
+    id: "campus",
     kind: "image",
-    src: "/images/memory-rooftop.webp",
-    label: "PLAY · 09",
+    src: "/images/journey-09-campus.webp",
+    label: "CAMPUS · 07",
+    caption: { vi: "Một dấu mốc nhỏ trước ngôi trường đã đón chúng tôi.", th: "หมุดหมายเล็ก ๆ หน้าโรงเรียนที่ต้อนรับพวกเรา", en: "A small landmark outside the campus that welcomed us." },
+  },
+  {
+    id: "classroom",
+    kind: "image",
+    src: "/images/journey-10-classroom.webp",
+    label: "LEARN · 08",
+    caption: { vi: "Tập trung lắng nghe trong một lớp học hoàn toàn mới.", th: "ตั้งใจฟังในห้องเรียนที่ไม่คุ้นเคย", en: "Listening closely inside a completely new classroom." },
+  },
+  {
+    id: "passports",
+    kind: "image",
+    src: "/images/journey-16-passports.webp",
+    label: "ARRIVAL · 09",
+    caption: { vi: "Những tấm vé và hộ chiếu mở đầu cho hành trình chung.", th: "ตั๋วและหนังสือเดินทางที่เปิดการเดินทางร่วมกัน", en: "Tickets and passports marked the start of our shared journey." },
+  },
+  {
+    id: "river-night",
+    kind: "video",
+    src: "/images/journey-24-river-night.mp4",
+    poster: "/images/journey-24-river-night-poster.webp",
+    label: "CITY LIGHTS · 10",
+    caption: { vi: "Thành phố bên sông khép lại một ngày bằng ánh sáng.", th: "เมืองริมแม่น้ำปิดท้ายวันด้วยแสงไฟ", en: "The riverside city closed the day in light." },
+  },
+  {
+    id: "room",
+    kind: "image",
+    src: "/images/journey-01-room.webp",
+    label: "OFF DUTY · 11",
+    caption: { vi: "Một khoảnh khắc rất đời thường sau lịch trình dài.", th: "ช่วงเวลาธรรมดาหลังตารางกิจกรรมอันยาวนาน", en: "An ordinary moment after a long day on the schedule." },
+  },
+  {
+    id: "play",
+    kind: "image",
+    src: "/images/journey-06-play.webp",
+    label: "PLAY · 12",
     caption: { vi: "Một phút tinh nghịch giữa lịch trình nghiêm túc.", th: "ช่วงเวลาซุกซนเล็ก ๆ ระหว่างตารางที่จริงจัง", en: "A playful minute in the middle of a serious schedule." },
   },
   {
-    id: "friends",
+    id: "night-team",
     kind: "image",
-    src: "/images/memory-friends.webp",
-    label: "FUN · 10",
-    caption: { vi: "Những khoảnh khắc không cần sắp đặt thường ở lại lâu nhất.", th: "ช่วงเวลาที่ไม่ได้จัดฉาก มักอยู่ในความทรงจำนานที่สุด", en: "The unplanned moments are often the ones that stay longest." },
+    src: "/images/journey-07-night-team.webp",
+    label: "TOGETHER · 13",
+    caption: { vi: "Cả nhóm tạo dáng trong một buổi tối đầy tiếng cười.", th: "ทุกคนโพสท่าในค่ำคืนที่เต็มไปด้วยเสียงหัวเราะ", en: "The whole group posed through an evening full of laughter." },
   },
   {
-    id: "connect",
+    id: "stairs",
     kind: "image",
-    src: "/images/memory-passports.webp",
-    label: "CONNECT · 11",
-    caption: { vi: "Những người bạn mới khiến một nơi xa lạ trở nên gần gũi.", th: "เพื่อนใหม่ทำให้สถานที่แปลกหน้าอบอุ่นและใกล้ชิดขึ้น", en: "New friends made an unfamiliar place feel close." },
+    src: "/images/journey-13-stairs.webp",
+    label: "CAMPUS · 14",
+    caption: { vi: "Một lời chào nhanh từ cầu thang quen thuộc của ký túc xá.", th: "คำทักทายสั้น ๆ จากบันไดหอพักที่คุ้นเคย", en: "A quick hello from the familiar dormitory stairs." },
+  },
+  {
+    id: "music",
+    kind: "video",
+    src: "/images/journey-19-music.mp4",
+    poster: "/images/journey-19-music-poster.webp",
+    label: "NIGHT BEAT · 15",
+    caption: { vi: "Âm nhạc khiến một đêm Bangkok chuyển sang nhịp hoàn toàn khác.", th: "เสียงเพลงเปลี่ยนค่ำคืนในกรุงเทพฯ ให้มีจังหวะใหม่", en: "Music moved a Bangkok night into a completely different beat." },
+  },
+  {
+    id: "classroom-duo",
+    kind: "image",
+    src: "/images/journey-11-classroom-duo.webp",
+    label: "FOCUS · 16",
+    caption: { vi: "Cùng học, cùng trao đổi và cùng tiến bộ.", th: "เรียนรู้ แลกเปลี่ยน และก้าวไปข้างหน้าด้วยกัน", en: "Learning, exchanging ideas and moving forward together." },
+  },
+  {
+    id: "classroom-focus",
+    kind: "image",
+    src: "/images/journey-12-classroom-focus.webp",
+    label: "LISTEN · 17",
+    caption: { vi: "Những phút lắng nghe cũng là một phần quan trọng của chuyến đi.", th: "ช่วงเวลาแห่งการรับฟังก็เป็นส่วนสำคัญของการเดินทาง", en: "Quiet listening was an important part of the journey too." },
+  },
+  {
+    id: "van-team",
+    kind: "image",
+    src: "/images/journey-14-van-team.webp",
+    label: "FRIENDS · 18",
+    caption: { vi: "Đi đâu không quan trọng bằng việc chúng tôi đã đi cùng nhau.", th: "จุดหมายไม่สำคัญเท่ากับการที่เราได้เดินทางไปด้วยกัน", en: "The destination mattered less than travelling there together." },
+  },
+  {
+    id: "night-walk",
+    kind: "video",
+    src: "/images/journey-21-night-walk.mp4",
+    poster: "/images/journey-21-night-walk-poster.webp",
+    label: "NIGHT WALK · 19",
+    caption: { vi: "Một đoạn đường yên tĩnh để nhớ lại mọi chuyện trong ngày.", th: "เส้นทางเงียบ ๆ สำหรับทบทวนเรื่องราวตลอดวัน", en: "A quiet walk to replay everything the day had held." },
+  },
+  {
+    id: "friends-outside",
+    kind: "image",
+    src: "/images/journey-15-friends-outside.webp",
+    label: "HELLO · 20",
+    caption: { vi: "Một cuộc gặp gỡ ngắn nhưng để lại nụ cười rất lâu.", th: "การพบกันสั้น ๆ ที่ทิ้งรอยยิ้มไว้นาน", en: "A brief meeting that left a lasting smile." },
+  },
+  {
+    id: "mentor-selfie",
+    kind: "image",
+    src: "/images/journey-17-mentor-selfie.webp",
+    label: "MEMORY · 21",
+    caption: { vi: "Một bức ảnh tự nhiên với người bạn đã đồng hành cùng nhóm.", th: "ภาพธรรมชาติกับเพื่อนที่ร่วมเดินทางไปกับพวกเรา", en: "A spontaneous photo with a friend who shared the journey." },
+  },
+  {
+    id: "room-story",
+    kind: "video",
+    src: "/images/journey-20-room-story.mp4",
+    poster: "/images/journey-20-room-story-poster.webp",
+    label: "STORY · 22",
+    caption: { vi: "Những câu chuyện nhỏ vẫn tiếp tục khi ngày học đã kết thúc.", th: "เรื่องเล็ก ๆ ยังคงดำเนินต่อหลังวันเรียนจบลง", en: "Small stories kept unfolding after the school day ended." },
+  },
+  {
+    id: "id-moment",
+    kind: "image",
+    src: "/images/journey-08-id-moment.webp",
+    label: "MILESTONE · 23",
+    caption: { vi: "Một cột mốc cá nhân — thông tin trên giấy tờ đã được bảo vệ.", th: "หมุดหมายส่วนตัว โดยปกป้องข้อมูลบนเอกสารไว้แล้ว", en: "A personal milestone, with document details protected." },
+  },
+  {
+    id: "activity",
+    kind: "video",
+    src: "/images/journey-18-activity.mp4",
+    poster: "/images/journey-18-activity-poster.webp",
+    label: "BLOOPER · 24",
+    caption: { vi: "Một đoạn video ngẫu hứng khiến cả nhóm nhớ mãi.", th: "วิดีโอแบบฉับพลันที่ทุกคนยังจำได้", en: "An improvised clip the whole group still remembers." },
   },
 ];
 
@@ -418,15 +515,20 @@ export default function Home() {
   const [switching, setSwitching] = useState(false);
   const [currentSlide, setCurrentSlide] = useState<1 | 2>(1);
   const [activeStage, setActiveStage] = useState(0);
-  const [transitioning, setTransitioning] = useState(false);
+  const [transitionPhase, setTransitionPhase] = useState<TransitionPhase>("idle");
+  const [transitionTarget, setTransitionTarget] = useState<1 | 2 | null>(null);
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  const [galleryPage, setGalleryPage] = useState(0);
   const slideRef = useRef<HTMLElement>(null);
+  const transitionTimers = useRef<number[]>([]);
   const touchStartX = useRef<number | null>(null);
   const text = copy[language];
   const storyText = storyCopy[language];
   const stages = storyStages[language];
   const stage = stages[activeStage];
   const selectedItem = selectedIndex === null ? null : galleryItems[selectedIndex];
+  const transitioning = transitionPhase !== "idle";
+  const galleryPageCount = Math.ceil(galleryItems.length / 9);
 
   useEffect(() => {
     const saved = window.localStorage.getItem("thailand-slide-language") as Language | null;
@@ -439,12 +541,18 @@ export default function Home() {
     document.documentElement.lang = htmlLanguage[language];
   }, [language]);
 
+  useEffect(() => () => {
+    transitionTimers.current.forEach((timer) => window.clearTimeout(timer));
+  }, []);
+
   useEffect(() => {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const videos = Array.from(slideRef.current?.querySelectorAll<HTMLVideoElement>(".gallery-grid video, .story-film video") ?? []);
     const syncPlayback = () => {
       videos.forEach((video) => {
-        if (document.hidden || reduceMotion.matches || selectedIndex !== null) video.pause();
+        const tile = video.closest(".gallery-tile");
+        const hiddenGalleryPage = tile !== null && !tile.classList.contains("page-active");
+        if (document.hidden || reduceMotion.matches || selectedIndex !== null || hiddenGalleryPage) video.pause();
         else void video.play().catch(() => undefined);
       });
     };
@@ -456,7 +564,7 @@ export default function Home() {
       document.removeEventListener("visibilitychange", syncPlayback);
       reduceMotion.removeEventListener("change", syncPlayback);
     };
-  }, [currentSlide, selectedIndex]);
+  }, [currentSlide, galleryPage, selectedIndex]);
 
   const changeLanguage = useCallback((nextLanguage: Language) => {
     if (nextLanguage === language || switching) return;
@@ -470,12 +578,20 @@ export default function Home() {
 
   const goToSlide = useCallback((nextSlide: 1 | 2) => {
     if (transitioning || nextSlide === currentSlide) return;
-    setTransitioning(true);
-    window.setTimeout(() => {
-      setCurrentSlide(nextSlide);
-      if (nextSlide === 2) setActiveStage(0);
-    }, 620);
-    window.setTimeout(() => setTransitioning(false), 1450);
+    setTransitionTarget(nextSlide);
+    setTransitionPhase("enter");
+    transitionTimers.current = [
+      window.setTimeout(() => {
+        setTransitionPhase("hold");
+        setCurrentSlide(nextSlide);
+        if (nextSlide === 2) setActiveStage(0);
+      }, 680),
+      window.setTimeout(() => setTransitionPhase("exit"), 780),
+      window.setTimeout(() => {
+        setTransitionPhase("idle");
+        setTransitionTarget(null);
+      }, 1500),
+    ];
   }, [currentSlide, transitioning]);
 
   const selectStage = useCallback((index: number) => {
@@ -539,9 +655,9 @@ export default function Home() {
   }, [activeStage, changeLanguage, currentSlide, enterFullscreen, goToSlide, moveGallery, selectStage, selectedIndex]);
 
   const transitionCurtain = (
-    <div className={`transition-curtain ${transitioning ? "active" : ""}`} aria-hidden="true">
-      <span className="curtain-number">{currentSlide === 1 ? "02" : "01"}</span>
-      <p>{currentSlide === 1 ? text.next : storyText.transitionBack}</p>
+    <div className={`transition-curtain ${transitionPhase}`} aria-hidden="true">
+      <span className="curtain-number">{transitionTarget === 1 ? "01" : "02"}</span>
+      <p>{transitionTarget === 1 ? storyText.transitionBack : text.next}</p>
     </div>
   );
 
@@ -636,11 +752,18 @@ export default function Home() {
         </div>
 
         <div className="memory-wall" aria-label={text.galleryTitle}>
-          <div className="gallery-meta"><strong>{text.galleryTitle}</strong><span>{text.galleryHint}</span></div>
+          <div className="gallery-meta">
+            <div><strong>{text.galleryTitle}</strong><span>{text.galleryHint}</span></div>
+            <nav className="gallery-page-controls" aria-label={text.galleryTitle}>
+              <button type="button" onClick={() => setGalleryPage((page) => Math.max(0, page - 1))} disabled={galleryPage === 0} aria-label={text.previous}>←</button>
+              <span>{String(galleryPage + 1).padStart(2, "0")} / {String(galleryPageCount).padStart(2, "0")}</span>
+              <button type="button" onClick={() => setGalleryPage((page) => Math.min(galleryPageCount - 1, page + 1))} disabled={galleryPage === galleryPageCount - 1} aria-label={text.nextMedia}>→</button>
+            </nav>
+          </div>
           <div className="gallery-grid">
             {galleryItems.map((item, index) => (
               <button
-                className={`gallery-tile ${index === 0 ? "featured" : ""} ${index > 8 ? "extra-tile" : ""}`}
+                className={`gallery-tile ${index % 9 === 0 ? "featured" : ""} ${Math.floor(index / 9) === galleryPage ? "page-active" : "page-hidden"}`}
                 key={item.id}
                 type="button"
                 onClick={() => setSelectedIndex(index)}

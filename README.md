@@ -4,8 +4,9 @@ An extensible TypeScript web presentation designed as a 16:9 slide deck.
 
 ## Current slide
 
-- Slide 01: multilingual editorial gallery with two videos and nine photo moments
-- Interactive 11-item viewer with captions, thumbnails, keyboard arrows, and mobile swipe navigation
+- Slide 01: multilingual editorial gallery with all 17 photos and 7 videos from the source folder
+- Interactive 24-item viewer with desktop gallery pages, thumbnails, keyboard arrows, and mobile swipe navigation
+- Covered slide handoff: the next slide changes only while the transition curtain fully hides the deck
 - Responsive presentation layout for desktop, mobile portrait, mobile landscape, and fullscreen display
 - Videos pause when the tab is hidden or reduced motion is enabled
 - Keyboard transition preview with `→` or `Space`; fullscreen with `F`
