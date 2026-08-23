@@ -950,7 +950,7 @@ export default function Home() {
   if (currentSlide === 3) {
     return (
       <main className="presentation-shell">
-        <section className={`accent-slide ${switching ? "is-switching" : ""}`} ref={slideRef} aria-label={accentText.slideAria}>
+        <section className={`accent-slide ${switching ? "is-switching" : ""}`} data-language={language} ref={slideRef} aria-label={accentText.slideAria}>
           <aside className="accent-visual" aria-label={accentText.visualAria}>
             <Image src="/images/journey-10-classroom.webp" alt={accentText.imageAlt} fill priority sizes="(max-width: 900px) 100vw, 48vw" />
             <div className="accent-wash" aria-hidden="true" />
@@ -1027,7 +1027,7 @@ export default function Home() {
   if (currentSlide === 2) {
     return (
       <main className="presentation-shell">
-        <section className={`story-slide ${switching ? "is-switching" : ""}`} ref={slideRef} aria-label={storyText.slideAria}>
+        <section className={`story-slide ${switching ? "is-switching" : ""}`} data-language={language} ref={slideRef} aria-label={storyText.slideAria}>
           <div className="story-film" aria-label={storyText.filmAria}>
             <video autoPlay muted loop playsInline preload="metadata" poster="/images/memory-ride-poster.webp"><source src="/images/memory-ride.mp4" type="video/mp4" /></video>
             <div className="film-wash" aria-hidden="true" />
@@ -1096,7 +1096,7 @@ export default function Home() {
 
   return (
     <main className="presentation-shell">
-      <section className="intro-slide" ref={slideRef} aria-label="Thailand — slide 1 of 4">
+      <section className="intro-slide" data-language={language} ref={slideRef} aria-label="Thailand — slide 1 of 4">
         <div className="paper-noise" aria-hidden="true" />
 
         <header className="slide-header">

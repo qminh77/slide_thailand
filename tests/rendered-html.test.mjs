@@ -90,3 +90,17 @@ test("includes the multilingual active-listening reflection on slide three", asy
   assert.match(page, /goToSlide\(3\)/);
   assert.match(page, /currentSlide === 3/);
 });
+
+test("uses language-aware typography guards for translated slide copy", async () => {
+  const [page, styles] = await Promise.all([
+    readFile(new URL("../app/page.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../app/globals.css", import.meta.url), "utf8"),
+  ]);
+  assert.equal((page.match(/data-language=\{language\}/g) ?? []).length, 3);
+  assert.match(styles, /accent-slide\[data-language="vi"\]/);
+  assert.match(styles, /accent-slide\[data-language="th"\]/);
+  assert.match(styles, /story-slide\[data-language="vi"\]/);
+  assert.match(styles, /intro-slide\[data-language="th"\]/);
+  assert.match(styles, /text-wrap: balance/);
+  assert.match(styles, /overflow-wrap: anywhere/);
+});

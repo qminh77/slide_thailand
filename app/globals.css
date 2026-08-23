@@ -671,6 +671,99 @@ button { color: inherit; }
 .accent-slide.is-switching .practice-card,
 .accent-slide.is-switching .accent-panel > * { opacity: 0; filter: blur(4px); }
 
+/* Language-aware type safety: keep translated copy inside its own panel. */
+.intro-slide h1,
+.story-slide h1,
+.story-slide h2,
+.story-slide h3,
+.accent-slide h1,
+.accent-slide h2,
+.accent-slide h3 {
+  max-width: 100%;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+  text-wrap: balance;
+}
+
+.stage-content > *,
+.accent-stage-content > *,
+.story-takeaway > *,
+.accent-takeaway > * { min-width: 0; }
+
+.stage-tabs button b,
+.accent-stage-tabs button b {
+  width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.2;
+}
+
+.story-takeaway p,
+.accent-takeaway p { line-height: 1.28; text-wrap: pretty; }
+.story-takeaway button,
+.accent-takeaway button { max-width: 180px; line-height: 1.25; text-align: left; white-space: normal; }
+
+.story-header,
+.accent-header { gap: 20px; }
+.story-brand { flex: 0 0 auto; }
+.story-tools { min-width: 0; flex: 1 1 auto; justify-content: flex-end; }
+.story-tools > span { max-width: clamp(80px, 12vw, 200px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.story-language-switcher,
+.story-fullscreen { flex: 0 0 auto; }
+.story-heading > *,
+.accent-heading > * { min-width: 0; }
+.story-heading > p,
+.accent-heading > p { max-width: 42%; white-space: normal; line-height: 1.35; }
+.film-meta,
+.accent-meta { gap: 16px; }
+.film-meta > span:first-child,
+.accent-meta > span:first-child { min-width: 0; line-height: 1.35; }
+
+.accent-hero { width: calc(100% - clamp(54px, 7vw, 122px)); }
+.accent-hero h1 { font-size: clamp(39px, 4.15vw, 76px); line-height: 0.9; }
+.listen-mode { flex-wrap: wrap; row-gap: 6px; }
+.accent-heading h2 { font-size: clamp(30px, 2.85vw, 52px); line-height: 0.94; }
+.accent-stage-content { grid-template-columns: minmax(235px, 0.95fr) minmax(300px, 1.35fr); }
+.accent-stage-content h3 { font-size: clamp(24px, 2vw, 36px); line-height: 1.02; }
+.accent-stage-content > p { font-size: clamp(10px, 0.78vw, 14px); }
+
+.story-heading h2 { font-size: clamp(31px, 3vw, 55px); line-height: 0.94; }
+.stage-content { grid-template-columns: minmax(205px, 0.9fr) minmax(300px, 1.45fr); }
+.stage-content h3 { font-size: clamp(25px, 2.15vw, 39px); line-height: 1.02; }
+.stage-body { font-size: clamp(10px, 0.8vw, 14.5px); }
+
+.intro-slide[data-language="vi"] .slide-copy h1 { font-size: clamp(46px, 4.05vw, 76px); line-height: 0.96; letter-spacing: -0.055em; }
+.intro-slide[data-language="th"] .slide-copy h1 { font-family: "Thonburi", Tahoma, Arial, sans-serif; font-size: clamp(38px, 3.45vw, 64px); font-weight: 700; line-height: 1.12; letter-spacing: -0.025em; }
+
+.story-slide[data-language="vi"] .story-heading h2,
+.accent-slide[data-language="vi"] .accent-heading h2 { font-size: clamp(29px, 2.65vw, 48px); line-height: 0.98; }
+.story-slide[data-language="vi"] .stage-content h3,
+.accent-slide[data-language="vi"] .accent-stage-content h3 { font-size: clamp(23px, 1.85vw, 34px); line-height: 1.05; }
+.accent-slide[data-language="vi"] .accent-hero h1 { font-size: clamp(36px, 3.7vw, 68px); line-height: 0.94; letter-spacing: -0.045em; }
+
+.story-slide[data-language="th"] .film-title h1,
+.story-slide[data-language="th"] .story-heading h2,
+.story-slide[data-language="th"] .stage-content h3,
+.accent-slide[data-language="th"] .accent-hero h1,
+.accent-slide[data-language="th"] .accent-heading h2,
+.accent-slide[data-language="th"] .accent-stage-content h3 {
+  font-family: "Thonburi", Tahoma, Arial, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+.story-slide[data-language="th"] .story-heading h2,
+.accent-slide[data-language="th"] .accent-heading h2 { font-size: clamp(27px, 2.45vw, 45px); line-height: 1.12; }
+.story-slide[data-language="th"] .stage-content h3,
+.accent-slide[data-language="th"] .accent-stage-content h3 { font-size: clamp(22px, 1.75vw, 32px); line-height: 1.18; }
+.accent-slide[data-language="th"] .accent-hero h1 { font-size: clamp(34px, 3.45vw, 63px); line-height: 1.12; }
+.story-slide[data-language="th"] .stage-body,
+.accent-slide[data-language="th"] .accent-stage-content > p { line-height: 1.68; }
+.story-slide[data-language="th"] .stage-tabs button b,
+.accent-slide[data-language="th"] .accent-stage-tabs button b,
+.story-slide[data-language="th"] .story-tools,
+.accent-slide[data-language="th"] .story-tools { letter-spacing: 0.025em; }
+
 .paper-noise {
   position: absolute;
   inset: 0;
