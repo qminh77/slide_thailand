@@ -107,6 +107,35 @@ type AccentCopy = {
   explore: string;
   transitionForward: string;
   transitionBack: string;
+  nextSlide: string;
+};
+
+type TblCopy = {
+  slideAria: string;
+  visualAria: string;
+  tblImageAlt: string;
+  portImageAlt: string;
+  fieldNote: string;
+  modelLabel: string;
+  zoomLabel: string;
+  closeUp: string;
+  bigPicture: string;
+  portLabel: string;
+  portCredit: string;
+  backToSlide: string;
+  reflectionCycle: string;
+  sustainability: string;
+  startWith: string;
+  thePlanet: string;
+  stagesAria: string;
+  next: string;
+  restartJourney: string;
+  back: string;
+  slideProgress: string;
+  explore: string;
+  transitionForward: string;
+  transitionBack: string;
+  transitionHome: string;
 };
 
 const copy: Record<Language, SlideCopy> = {
@@ -694,6 +723,7 @@ const accentCopy: Record<Language, AccentCopy> = {
     explore: "KHÁM PHÁ",
     transitionForward: "Tiếp theo · Cùng ngôn ngữ, khác nhịp điệu",
     transitionBack: "Quay lại · Đi đúng làn",
+    nextSlide: "Tiếp · Hành tinh, Con người, Lợi nhuận",
   },
   th: {
     slideAria: "ประเทศไทย — สไลด์ 3 จาก 4",
@@ -729,6 +759,7 @@ const accentCopy: Record<Language, AccentCopy> = {
     explore: "สำรวจ",
     transitionForward: "ถัดไป · ภาษาเดียวกัน แต่จังหวะต่างกัน",
     transitionBack: "ย้อนกลับ · อยู่ในเลนที่ถูกต้อง",
+    nextSlide: "ถัดไป · โลก ผู้คน ผลกำไร",
   },
   en: {
     slideAria: "Thailand — slide 3 of 4",
@@ -764,6 +795,208 @@ const accentCopy: Record<Language, AccentCopy> = {
     explore: "EXPLORE",
     transitionForward: "Up next · Same language, different rhythm",
     transitionBack: "Back to · The right lane",
+    nextSlide: "Next · Planet, People, Profit",
+  },
+};
+
+const tblStages: Record<Language, StoryStage[]> = {
+  vi: [
+    {
+      id: "observe",
+      number: "01",
+      label: "Quan sát",
+      kicker: "Từ chi tiết đến toàn cảnh",
+      title: "Zoom out.\nNhìn thấy hệ thống.",
+      body: "Xin chào mọi người. Trong chuyến đi Thái Lan vừa qua, có thể chúng tôi đã bị cuốn vào niềm vui và những trải nghiệm mới, nhưng không nên quên những bài học vô cùng ý nghĩa và hữu ích đã thu nhận được. Trong những tuần ở Thái Lan, điều khiến tôi hứng thú nhất là mô hình TBL. Tuy nhiên, nó sẽ không có nhiều ý nghĩa đến vậy nếu tôi chưa từng chơi trò ‘Zoom’ — sắp xếp các bức ảnh từ chi tiết cận cảnh đến bức tranh toàn cảnh, cho thấy một hành động nhỏ có thể tạo nên tác động rất lớn.\n\nNhờ đó, tôi nhận ra một mối liên hệ thú vị giữa ba bài giảng và hai khái niệm ấn tượng: ‘Marketing cho một tập đoàn khổng lồ khác gì Marketing cho một người vô gia cư?’ và ‘Hệ sinh thái sáng tạo’.",
+      cue: "Một hành động nhỏ có thể tạo ra một làn sóng lớn.",
+    },
+    {
+      id: "understand",
+      number: "02",
+      label: "Thấu hiểu",
+      kicker: "Điểm bắt đầu của giá trị",
+      title: "Con người kết nối.\nGiá trị xuất hiện.",
+      body: "Trò chơi Zoom và những khái niệm này đã cho tôi một bài học lớn. Dù là một tập đoàn hay một người vô gia cư, cốt lõi của marketing hiện đại — hay bất kỳ dự án nào — đều bắt đầu từ việc thấu hiểu và giải quyết vấn đề của Con người. Khi nhiều cá nhân kết nối với nhau bằng sự sáng tạo, họ hình thành một hệ sinh thái sáng tạo tạo ra Giá trị và Lợi nhuận.\n\nTuy nhiên, tất cả sẽ sụp đổ nếu thiếu một yếu tố cốt lõi: Môi trường (Hành tinh). Con người sống trên một hành tinh, đúng không?",
+      cue: "Con người tạo nên giá trị — nhưng chỉ trên một Hành tinh còn sống.",
+    },
+    {
+      id: "connect",
+      number: "03",
+      label: "Kết nối",
+      kicker: "Trật tự của sự bền vững",
+      title: "Hành tinh trước.\nLợi nhuận sau.",
+      body: "Điều này kết nối hoàn hảo với mô hình Triple Bottom Line (TBL) mà chúng tôi đã học, cụ thể theo trình tự: Hành tinh → Con người → Lợi nhuận. Hành tinh là nền tảng. Chúng ta không thể giải quyết xung đột xã hội, thực sự thấu hiểu Con người hoặc xây dựng một hệ sinh thái sáng tạo có lợi nhuận trên một hành tinh đang chết dần.\n\nThực tế, cả 17 Mục tiêu Phát triển Bền vững (SDGs) đều xoay quanh việc duy trì sự cân bằng này. Đó mới là phát triển bền vững thực sự.",
+      cue: "Planet → People → Profit là quan hệ phụ thuộc, không chỉ là khẩu hiệu.",
+    },
+    {
+      id: "apply",
+      number: "04",
+      label: "Vận dụng",
+      kicker: "Mô hình cho UMT",
+      title: "Bắt đầu từ cảng.\nLan tỏa tới cộng đồng.",
+      body: "Vậy chúng ta có thể áp dụng điều này tại UMT như thế nào? Trường chúng ta có một lợi thế địa lý đặc biệt: nằm gần cảng biển. Cảng biển là trung tâm của logistics và dòng chảy kinh tế, nhưng cũng đối mặt với nhiều rủi ro về chất thải công nghiệp và ô nhiễm nguồn nước.\n\nTôi đề xuất thành lập một Câu lạc bộ Sinh viên UMT bắt đầu từ Hành tinh: thực hiện các dự án tái chế rác thải từ cảng hoặc những chiến dịch bảo vệ nguồn nước quanh trường và khu vực cảng.\n\nThông qua các hoạt động vì môi trường (Hành tinh), sinh viên UMT sẽ nâng cao nhận thức, rèn luyện kỹ năng thực tế và tạo tác động tích cực đến cộng đồng địa phương sống gần cảng (Con người). Việc này không chỉ làm sạch môi trường mà còn trực tiếp thay đổi tư duy và đạo đức của cộng đồng.\n\nTốt hơn nữa, câu lạc bộ sẽ hoạt động như một ‘Hệ sinh thái sáng tạo’ thu nhỏ ngay trong trường. Không ai làm việc một mình. Sinh viên IT có thể lập trình ứng dụng quản lý rác thải, sinh viên Thiết kế xây dựng chiến dịch hình ảnh, còn sinh viên Kinh doanh kêu gọi nguồn tài trợ.\n\nKhi sinh viên nhiều ngành cộng tác như vậy, Lợi nhuận sẽ được tạo ra! Không chỉ cho UMT mà cho cả cộng đồng. Hiệu ứng lan tỏa này sẽ xây dựng hình ảnh sinh viên UMT năng động, có tư duy bền vững, thu hút các doanh nghiệp cảng biển và logistics lớn tài trợ, hợp tác và cuối cùng tuyển dụng chúng ta.",
+      cue: "Một câu lạc bộ. Nhiều chuyên ngành. Một hệ sinh thái sáng tạo.",
+    },
+  ],
+  th: [
+    {
+      id: "observe",
+      number: "01",
+      label: "สังเกต",
+      kicker: "จากรายละเอียดสู่ภาพรวม",
+      title: "ซูมออก\nมองเห็นทั้งระบบ",
+      body: "สวัสดีทุกคน ระหว่างการเดินทางไปประเทศไทยครั้งล่าสุด เราอาจเพลิดเพลินกับความสนุกและประสบการณ์ใหม่ ๆ จนเกือบลืมบทเรียนที่ทั้งมีความหมายและนำไปใช้ได้จริง ตลอดหลายสัปดาห์ในประเทศไทย สิ่งที่ฉันสนใจมากที่สุดคือโมเดล TBL แต่โมเดลนี้คงไม่มีความหมายเท่าเดิม หากฉันไม่ได้เล่นเกม ‘Zoom’ ซึ่งให้เรียงภาพจากรายละเอียดระยะใกล้ไปสู่ภาพรวม เพื่อแสดงให้เห็นว่าการกระทำเล็ก ๆ สามารถสร้างผลกระทบมหาศาลได้\n\nจากกิจกรรมนี้ ฉันมองเห็นความเชื่อมโยงที่น่าสนใจระหว่างบทเรียนสามหัวข้อกับแนวคิดที่น่าประทับใจสองเรื่อง ได้แก่ ‘การตลาดสำหรับบริษัทขนาดใหญ่แตกต่างจากการตลาดสำหรับคนไร้บ้านอย่างไร?’ และ ‘ระบบนิเวศสร้างสรรค์’",
+      cue: "การกระทำเล็ก ๆ หนึ่งครั้ง สามารถสร้างผลกระทบเป็นวงกว้างได้",
+    },
+    {
+      id: "understand",
+      number: "02",
+      label: "เข้าใจ",
+      kicker: "จุดเริ่มต้นของคุณค่า",
+      title: "ผู้คนเชื่อมโยง\nคุณค่าจึงเกิดขึ้น",
+      body: "เกม Zoom และแนวคิดเหล่านี้ให้บทเรียนสำคัญแก่ฉัน ไม่ว่าจะเป็นบริษัทหรือคนไร้บ้าน หัวใจของการตลาดสมัยใหม่ — หรือโครงการใด ๆ — เริ่มจากการเข้าใจและแก้ปัญหาของผู้คน เมื่อผู้คนหลากหลายเชื่อมโยงกันผ่านความคิดสร้างสรรค์ พวกเขาจะก่อให้เกิดระบบนิเวศสร้างสรรค์ที่สร้างคุณค่าและผลกำไร\n\nอย่างไรก็ตาม ทุกอย่างจะพังทลายหากขาดองค์ประกอบหลักเพียงหนึ่งเดียว นั่นคือสิ่งแวดล้อมหรือโลก เพราะผู้คนอาศัยอยู่บนโลก ใช่ไหม?",
+      cue: "ผู้คนสร้างคุณค่าได้ — แต่ต้องอยู่บนโลกที่ยังมีชีวิต",
+    },
+    {
+      id: "connect",
+      number: "03",
+      label: "เชื่อมโยง",
+      kicker: "ลำดับของความยั่งยืน",
+      title: "โลกมาก่อน\nผลกำไรมาทีหลัง",
+      body: "เรื่องนี้เชื่อมโยงอย่างลงตัวกับโมเดล Triple Bottom Line (TBL) ที่เราเรียน โดยมีลำดับคือ โลก → ผู้คน → ผลกำไร โลกคือรากฐาน เราไม่สามารถแก้ความขัดแย้งทางสังคม เข้าใจผู้คนอย่างแท้จริง หรือสร้างระบบนิเวศสร้างสรรค์ที่ทำกำไรได้ บนโลกที่กำลังเสื่อมสลาย\n\nในความเป็นจริง เป้าหมายการพัฒนาที่ยั่งยืนทั้ง 17 ข้อ (SDGs) ล้วนมุ่งรักษาสมดุลนี้ นั่นคือความยั่งยืนอย่างแท้จริง",
+      cue: "โลก → ผู้คน → ผลกำไร คือความสัมพันธ์ที่พึ่งพากัน ไม่ใช่แค่คำขวัญ",
+    },
+    {
+      id: "apply",
+      number: "04",
+      label: "นำไปใช้",
+      kicker: "โมเดลสำหรับ UMT",
+      title: "เริ่มจากท่าเรือ\nส่งต่อสู่ชุมชน",
+      body: "แล้วเราจะนำแนวคิดนี้มาใช้ที่ UMT ได้อย่างไร? มหาวิทยาลัยของเรามีข้อได้เปรียบทางภูมิศาสตร์ที่โดดเด่น เพราะตั้งอยู่ใกล้ท่าเรือ ท่าเรือเป็นศูนย์กลางของโลจิสติกส์และการไหลเวียนทางเศรษฐกิจ แต่ก็เผชิญความเสี่ยงจากของเสียอุตสาหกรรมและมลพิษทางน้ำอย่างมาก\n\nฉันเสนอให้จัดตั้งชมรมนักศึกษา UMT ที่เริ่มต้นจากโลก โดยทำโครงการรีไซเคิลของเสียจากท่าเรือ หรือรณรงค์ปกป้องแหล่งน้ำรอบมหาวิทยาลัยและบริเวณท่าเรือ\n\nผ่านกิจกรรมด้านสิ่งแวดล้อมเหล่านี้ นักศึกษา UMT จะสร้างความตระหนัก พัฒนาทักษะจากการลงมือจริง และสร้างผลกระทบเชิงบวกต่อชุมชนท้องถิ่นใกล้ท่าเรือ การทำเช่นนี้ไม่เพียงช่วยทำความสะอาดสิ่งแวดล้อม แต่ยังส่งผลโดยตรงต่อวิธีคิดและจริยธรรมของชุมชน\n\nยิ่งไปกว่านั้น ชมรมจะเป็น ‘ระบบนิเวศสร้างสรรค์’ ขนาดย่อมในมหาวิทยาลัย ไม่มีใครทำงานเพียงลำพัง นักศึกษาไอทีสามารถพัฒนาแอปจัดการขยะ นักศึกษาออกแบบสามารถสร้างแคมเปญภาพ และนักศึกษาธุรกิจสามารถนำเสนอแผนเพื่อขอเงินทุน\n\nเมื่อผู้เรียนต่างสาขาร่วมมือกันเช่นนี้ ผลกำไรก็เกิดขึ้น ไม่ใช่เพียงสำหรับ UMT แต่สำหรับทั้งชุมชน ผลกระทบที่แผ่ขยายนี้จะสร้างภาพลักษณ์ของนักศึกษา UMT ที่กระตือรือร้นและใส่ใจความยั่งยืน ดึงดูดบริษัทท่าเรือและโลจิสติกส์รายใหญ่ให้เข้ามาสนับสนุน ร่วมมือ และท้ายที่สุดรับเราเข้าทำงาน",
+      cue: "หนึ่งชมรม หลายสาขา หนึ่งระบบนิเวศสร้างสรรค์",
+    },
+  ],
+  en: [
+    {
+      id: "observe",
+      number: "01",
+      label: "Observe",
+      kicker: "From detail to big picture",
+      title: "Zoom out.\nSee the system.",
+      body: "Hello everyone. During our recent trip to Thailand, we might have been caught up in all the fun and new experiences, but let’s not forget the incredibly meaningful and useful lessons we gathered. Over the past few weeks in Thailand, what interested me the most was the TBL model. But it wouldn’t have meant as much if I hadn’t played a game called ‘Zoom’—arranging photos from close-up details to the big picture, showing how a small action can create a massive impact.\n\nThanks to this, I realized a fascinating connection between three of our lectures and two impressive concepts: ‘What is the difference between Marketing for a giant corporation and Marketing for a homeless person?’ and the ‘Creative Ecosystem’.",
+      cue: "One small action can create a massive ripple.",
+    },
+    {
+      id: "understand",
+      number: "02",
+      label: "Understand",
+      kicker: "Where value begins",
+      title: "People connect.\nValue emerges.",
+      body: "The Zoom game and these concepts taught me a great lesson. Whether it’s a corporation or a homeless person, the core of modern marketing—or any project—starts with understanding and solving the problems of People. When different individuals connect through creativity, they form a creative ecosystem that generates Value and Profit.\n\nHowever, all of this would collapse without one core element: the Environment (Planet). People live on a planet, right?",
+      cue: "People create value—but only on a living Planet.",
+    },
+    {
+      id: "connect",
+      number: "03",
+      label: "Connect",
+      kicker: "The order of sustainability",
+      title: "Planet first.\nProfit follows.",
+      body: "This connects perfectly with the Triple Bottom Line (TBL) model we learned, specifically the progression: Planet → People → Profit. The Planet is the foundation. You cannot resolve social conflicts, truly understand People, or build a profitable creative ecosystem on a dying planet.\n\nIn fact, all 17 Sustainable Development Goals (SDGs) revolve around maintaining this balance. That’s true sustainability.",
+      cue: "Planet → People → Profit is a dependency, not a slogan.",
+    },
+    {
+      id: "apply",
+      number: "04",
+      label: "Apply",
+      kicker: "A model for UMT",
+      title: "Start at the port.\nRipple through community.",
+      body: "So, how can we apply this at UMT? Our university has a unique geographical advantage: we are located near a seaport. A seaport is a hub for logistics and economic flow, but it also faces significant risks regarding industrial waste and water pollution.\n\nI propose starting a UMT Student Club that begins with the Planet: running projects to recycle waste from the port, or campaigns to protect the water sources around our campus and the harbor.\n\nThrough these environmental actions (Planet), UMT students will raise awareness, gain practical skills, and create a positive impact on the local community living near the port (People). Doing this doesn’t just clean up the environment; it directly influences the mindset and ethics of the community.\n\nEven better, this club will act as a mini ‘Creative Ecosystem’ right here on campus. No one will work alone. IT students can code a waste management app, Design students can create visual campaigns, and Business students can pitch for funding.\n\nWhen cross-major students collaborate like this, that’s when Profit is generated! Not just for UMT, but for the whole community. This ripple effect will build a brand of dynamic, sustainability-minded UMT students, attracting major seaport and logistics companies to sponsor, partner with, and eventually hire us.",
+      cue: "One club. Many majors. One creative ecosystem.",
+    },
+  ],
+};
+
+const tblCopy: Record<Language, TblCopy> = {
+  vi: {
+    slideAria: "Thái Lan — slide 4 trên 4",
+    visualAria: "Mô hình Hành tinh, Con người, Lợi nhuận và cảng UMT",
+    tblImageAlt: "Minh họa mô hình Hành tinh dẫn đến Con người và Lợi nhuận bền vững",
+    portImageAlt: "Sinh viên UMT học logistics thực tế tại cảng container",
+    fieldNote: "BANGKOK · GHI CHÉP 04",
+    modelLabel: "TRIPLE BOTTOM LINE",
+    zoomLabel: "TRÒ CHƠI ZOOM",
+    closeUp: "CHI TIẾT",
+    bigPicture: "TOÀN CẢNH",
+    portLabel: "UMT × CẢNG BIỂN",
+    portCredit: "ẢNH: THANH NIÊN",
+    backToSlide: "Quay lại slide 3",
+    reflectionCycle: "TƯ DUY HỆ THỐNG",
+    sustainability: "PHÁT TRIỂN BỀN VỮNG",
+    startWith: "Bắt đầu từ",
+    thePlanet: "Hành tinh.",
+    stagesAria: "Các bước suy ngẫm về Triple Bottom Line",
+    next: "Tiếp ·",
+    restartJourney: "Về đầu hành trình",
+    back: "SLIDE 03",
+    slideProgress: "Tiến trình slide",
+    explore: "KHÁM PHÁ",
+    transitionForward: "Tiếp theo · Hành tinh, Con người, Lợi nhuận",
+    transitionBack: "Quay lại · Lắng nghe toàn cầu",
+    transitionHome: "Trở về · Nhật ký Thái Lan",
+  },
+  th: {
+    slideAria: "ประเทศไทย — สไลด์ 4 จาก 4",
+    visualAria: "โมเดลโลก ผู้คน ผลกำไร และท่าเรือของ UMT",
+    tblImageAlt: "ภาพแสดงโลกที่นำไปสู่ผู้คนและผลกำไรอย่างยั่งยืน",
+    portImageAlt: "นักศึกษา UMT เรียนรู้โลจิสติกส์จริงที่ท่าเรือตู้คอนเทนเนอร์",
+    fieldNote: "กรุงเทพฯ · บันทึก 04",
+    modelLabel: "TRIPLE BOTTOM LINE",
+    zoomLabel: "เกม ZOOM",
+    closeUp: "รายละเอียด",
+    bigPicture: "ภาพรวม",
+    portLabel: "UMT × ท่าเรือ",
+    portCredit: "ภาพ: THANH NIÊN",
+    backToSlide: "กลับไปสไลด์ 3",
+    reflectionCycle: "การคิดเชิงระบบ",
+    sustainability: "ความยั่งยืน",
+    startWith: "เริ่มต้นจาก",
+    thePlanet: "โลก",
+    stagesAria: "ขั้นตอนการสะท้อนคิดเรื่อง Triple Bottom Line",
+    next: "ถัดไป ·",
+    restartJourney: "กลับสู่จุดเริ่มต้น",
+    back: "สไลด์ 03",
+    slideProgress: "ความคืบหน้าของสไลด์",
+    explore: "สำรวจ",
+    transitionForward: "ถัดไป · โลก ผู้คน ผลกำไร",
+    transitionBack: "ย้อนกลับ · การฟังระดับโลก",
+    transitionHome: "กลับสู่ · บันทึกประเทศไทย",
+  },
+  en: {
+    slideAria: "Thailand — slide 4 of 4",
+    visualAria: "The Planet, People, Profit model and UMT port opportunity",
+    tblImageAlt: "An illustration of Planet leading to People and sustainable Profit",
+    portImageAlt: "UMT students learning practical logistics at a container port",
+    fieldNote: "BANGKOK · FIELD NOTE 04",
+    modelLabel: "TRIPLE BOTTOM LINE",
+    zoomLabel: "THE ZOOM GAME",
+    closeUp: "CLOSE-UP",
+    bigPicture: "BIG PICTURE",
+    portLabel: "UMT × SEAPORT",
+    portCredit: "PHOTO: THANH NIÊN",
+    backToSlide: "Back to slide 3",
+    reflectionCycle: "SYSTEMS THINKING",
+    sustainability: "TRUE SUSTAINABILITY",
+    startWith: "Start with",
+    thePlanet: "the Planet.",
+    stagesAria: "Triple Bottom Line reflection stages",
+    next: "Next ·",
+    restartJourney: "Back to the beginning",
+    back: "SLIDE 03",
+    slideProgress: "Slide progress",
+    explore: "EXPLORE",
+    transitionForward: "Up next · Planet, People, Profit",
+    transitionBack: "Back to · Global listening",
+    transitionHome: "Return to · Thailand field notes",
   },
 };
 
@@ -778,10 +1011,10 @@ const htmlLanguage: Record<Language, string> = { vi: "vi", th: "th", en: "en" };
 export default function Home() {
   const [language, setLanguage] = useState<Language>("vi");
   const [switching, setSwitching] = useState(false);
-  const [currentSlide, setCurrentSlide] = useState<1 | 2 | 3>(1);
+  const [currentSlide, setCurrentSlide] = useState<1 | 2 | 3 | 4>(1);
   const [activeStage, setActiveStage] = useState(0);
   const [transitionPhase, setTransitionPhase] = useState<TransitionPhase>("idle");
-  const [transitionTarget, setTransitionTarget] = useState<1 | 2 | 3 | null>(null);
+  const [transitionTarget, setTransitionTarget] = useState<1 | 2 | 3 | 4 | null>(null);
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const [galleryPage, setGalleryPage] = useState(0);
   const slideRef = useRef<HTMLElement>(null);
@@ -794,6 +1027,9 @@ export default function Home() {
   const accentText = accentCopy[language];
   const listeningStages = accentStages[language];
   const listeningStage = listeningStages[activeStage];
+  const tblText = tblCopy[language];
+  const sustainabilityStages = tblStages[language];
+  const sustainabilityStage = sustainabilityStages[activeStage];
   const selectedItem = selectedIndex === null ? null : galleryItems[selectedIndex];
   const transitioning = transitionPhase !== "idle";
   const galleryPageCount = Math.ceil(galleryItems.length / 9);
@@ -844,7 +1080,7 @@ export default function Home() {
     }, 180);
   }, [language, switching]);
 
-  const goToSlide = useCallback((nextSlide: 1 | 2 | 3) => {
+  const goToSlide = useCallback((nextSlide: 1 | 2 | 3 | 4) => {
     if (transitioning || nextSlide === currentSlide) return;
     setTransitionTarget(nextSlide);
     setTransitionPhase("enter");
@@ -852,7 +1088,7 @@ export default function Home() {
       window.setTimeout(() => {
         setTransitionPhase("hold");
         setCurrentSlide(nextSlide);
-        if (nextSlide === 2 || nextSlide === 3) setActiveStage(0);
+        if (nextSlide !== 1) setActiveStage(0);
       }, 680),
       window.setTimeout(() => setTransitionPhase("exit"), 780),
       window.setTimeout(() => {
@@ -924,14 +1160,35 @@ export default function Home() {
         return;
       }
 
+      if (currentSlide === 3) {
+        if (event.key === "ArrowLeft" && activeStage === 0) {
+          event.preventDefault();
+          goToSlide(2);
+        } else if (event.key === "ArrowLeft") {
+          event.preventDefault();
+          selectStage(activeStage - 1);
+        }
+        if ((event.key === "ArrowRight" || event.key === " ") && activeStage === 3) {
+          event.preventDefault();
+          goToSlide(4);
+        } else if (event.key === "ArrowRight" || event.key === " ") {
+          event.preventDefault();
+          selectStage(activeStage + 1);
+        }
+        return;
+      }
+
       if (event.key === "ArrowLeft" && activeStage === 0) {
         event.preventDefault();
-        goToSlide(2);
+        goToSlide(3);
       } else if (event.key === "ArrowLeft") {
         event.preventDefault();
         selectStage(activeStage - 1);
       }
-      if (event.key === "ArrowRight" || event.key === " ") {
+      if ((event.key === "ArrowRight" || event.key === " ") && activeStage === 3) {
+        event.preventDefault();
+        goToSlide(1);
+      } else if (event.key === "ArrowRight" || event.key === " ") {
         event.preventDefault();
         selectStage(activeStage + 1);
       }
@@ -943,9 +1200,88 @@ export default function Home() {
   const transitionCurtain = (
     <div className={`transition-curtain ${transitionPhase}`} aria-hidden="true">
       <span className="curtain-number">{String(transitionTarget ?? currentSlide).padStart(2, "0")}</span>
-      <p>{transitionTarget === 1 ? storyText.transitionBack : transitionTarget === 2 && currentSlide === 3 ? accentText.transitionBack : transitionTarget === 3 ? accentText.transitionForward : text.next}</p>
+      <p>{
+        transitionTarget === 1
+          ? (currentSlide === 4 ? tblText.transitionHome : storyText.transitionBack)
+          : transitionTarget === 2 && currentSlide === 3
+            ? accentText.transitionBack
+            : transitionTarget === 3 && currentSlide === 4
+              ? tblText.transitionBack
+              : transitionTarget === 3
+                ? accentText.transitionForward
+                : transitionTarget === 4
+                  ? tblText.transitionForward
+                  : text.next
+      }</p>
     </div>
   );
+
+  if (currentSlide === 4) {
+    const stageParagraphs = sustainabilityStage.body.split("\n\n");
+
+    return (
+      <main className="presentation-shell">
+        <section className={`tbl-slide ${switching ? "is-switching" : ""}`} data-language={language} ref={slideRef} aria-label={tblText.slideAria}>
+          <aside className="tbl-visual" aria-label={tblText.visualAria}>
+            <div className="tbl-meta"><span>{tblText.fieldNote}</span><span>{tblText.modelLabel}</span></div>
+
+            <figure className="tbl-model-image">
+              <Image src="/images/tbl-planet-people-profit.webp" alt={tblText.tblImageAlt} fill priority sizes="(max-width: 900px) 100vw, 42vw" />
+              <figcaption><b>{tblText.zoomLabel}</b><span>{tblText.closeUp}</span><i>→</i><span>{tblText.bigPicture}</span></figcaption>
+            </figure>
+
+            <figure className="tbl-port-image">
+              <Image src="/images/umt-port-logistics.webp" alt={tblText.portImageAlt} fill sizes="(max-width: 900px) 100vw, 42vw" />
+              <figcaption><b>{tblText.portLabel}</b><span>{tblText.portCredit}</span></figcaption>
+            </figure>
+          </aside>
+
+          <article className="tbl-panel">
+            <header className="tbl-header">
+              <button className="story-brand" type="button" onClick={() => goToSlide(3)} aria-label={tblText.backToSlide}><span className="brand-mark">TH</span><span>FIELD NOTES</span></button>
+              <div className="story-tools">
+                <span>{tblText.reflectionCycle}</span>
+                <div className="story-language-switcher" aria-label={text.language}>
+                  {languages.map((item) => <button className={language === item.id ? "active" : ""} key={item.id} type="button" onClick={() => changeLanguage(item.id)} aria-label={item.longLabel} aria-pressed={language === item.id}>{item.label}</button>)}
+                </div>
+                <button className="story-fullscreen" type="button" onClick={enterFullscreen} aria-label={text.fullscreen} title={text.fullscreen}>⛶</button>
+              </div>
+            </header>
+
+            <div className="tbl-heading"><p><span>04</span> {tblText.sustainability}</p><h2>{tblText.startWith}<br /><em>{tblText.thePlanet}</em></h2></div>
+
+            <nav className="tbl-stage-tabs" aria-label={tblText.stagesAria}>
+              {sustainabilityStages.map((item, index) => (
+                <button key={item.id} type="button" className={index === activeStage ? "active" : ""} onClick={() => selectStage(index)} aria-current={index === activeStage ? "step" : undefined}>
+                  <span>{item.number}</span><b>{item.label}</b><i />
+                </button>
+              ))}
+            </nav>
+
+            <section className={`tbl-stage-content stage-${sustainabilityStage.id}`} key={`${language}-${sustainabilityStage.id}`} aria-live="polite">
+              <div className="tbl-stage-title"><p>{sustainabilityStage.kicker}</p><h3>{sustainabilityStage.title}</h3></div>
+              <div className="tbl-stage-body">
+                {stageParagraphs.map((paragraph, index) => <p key={`${sustainabilityStage.id}-${index}`}>{paragraph}</p>)}
+              </div>
+            </section>
+
+            <div className="tbl-takeaway">
+              <span aria-hidden="true">◎</span><p>{sustainabilityStage.cue}</p>
+              <button type="button" onClick={() => activeStage === sustainabilityStages.length - 1 ? goToSlide(1) : selectStage(activeStage + 1)}>{activeStage === sustainabilityStages.length - 1 ? tblText.restartJourney : `${tblText.next} ${sustainabilityStages[activeStage + 1].label}`}<i aria-hidden="true">→</i></button>
+            </div>
+
+            <footer className="tbl-footer">
+              <button type="button" onClick={() => goToSlide(3)}><span>←</span> {tblText.back}</button>
+              <nav className="tbl-progress" aria-label={tblText.slideProgress}><b>04</b><span><i /></span><em>04</em></nav>
+              <p><kbd>←</kbd><kbd>→</kbd> {tblText.explore}</p>
+            </footer>
+          </article>
+
+          {transitionCurtain}
+        </section>
+      </main>
+    );
+  }
 
   if (currentSlide === 3) {
     return (
@@ -1008,7 +1344,7 @@ export default function Home() {
 
             <div className="accent-takeaway">
               <span aria-hidden="true">≈</span><p>{listeningStage.cue}</p>
-              <button type="button" onClick={() => selectStage(activeStage + 1)}>{activeStage === listeningStages.length - 1 ? accentText.restart : `${accentText.next} ${listeningStages[activeStage + 1].label}`}<i aria-hidden="true">→</i></button>
+              <button type="button" onClick={() => activeStage === listeningStages.length - 1 ? goToSlide(4) : selectStage(activeStage + 1)}>{activeStage === listeningStages.length - 1 ? accentText.nextSlide : `${accentText.next} ${listeningStages[activeStage + 1].label}`}<i aria-hidden="true">→</i></button>
             </div>
 
             <footer className="accent-footer">
