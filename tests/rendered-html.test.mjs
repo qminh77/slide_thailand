@@ -109,17 +109,32 @@ test("includes the multilingual TBL and UMT port proposal on slide four", async 
   assert.match(page, /goToSlide\(4\)/);
 });
 
+test("includes a complete multilingual closing slide", async () => {
+  const page = await readFile(new URL("../app/page.tsx", import.meta.url), "utf8");
+  assert.match(page, /endCopy: Record<Language, EndCopy>/);
+  assert.match(page, /Hành trình khép lại/);
+  assert.match(page, /การเดินทางจบลง/);
+  assert.match(page, /The trip ends/);
+  assert.match(page, /end-lessons/);
+  assert.match(page, /end-collage/);
+  assert.match(page, /REPLAY THE JOURNEY/);
+  assert.match(page, /currentSlide === 5/);
+  assert.match(page, /goToSlide\(5\)/);
+});
+
 test("uses language-aware typography guards for translated slide copy", async () => {
   const [page, styles] = await Promise.all([
     readFile(new URL("../app/page.tsx", import.meta.url), "utf8"),
     readFile(new URL("../app/globals.css", import.meta.url), "utf8"),
   ]);
-  assert.equal((page.match(/data-language=\{language\}/g) ?? []).length, 4);
+  assert.equal((page.match(/data-language=\{language\}/g) ?? []).length, 5);
   assert.match(styles, /accent-slide\[data-language="vi"\]/);
   assert.match(styles, /accent-slide\[data-language="th"\]/);
   assert.match(styles, /story-slide\[data-language="vi"\]/);
   assert.match(styles, /tbl-slide\[data-language="vi"\]/);
   assert.match(styles, /tbl-slide\[data-language="th"\]/);
+  assert.match(styles, /end-slide\[data-language="vi"\]/);
+  assert.match(styles, /end-slide\[data-language="th"\]/);
   assert.match(styles, /intro-slide\[data-language="th"\]/);
   assert.match(styles, /\.accent-stage-content \{[^}]*align-content: start/s);
   assert.match(styles, /text-wrap: balance/);
