@@ -880,12 +880,20 @@ button { color: inherit; }
 .end-collage { position: absolute; inset: 0 0 0 auto; z-index: 1; width: 58%; overflow: hidden; background: #081d1a; clip-path: inset(0 100% 0 0); animation: heroReveals 1050ms 120ms cubic-bezier(0.76,0,0.24,1) forwards; }
 .end-photo { position: absolute; margin: 0; overflow: hidden; border: 1px solid rgba(245,237,219,0.22); background: #0b2f29; box-shadow: 0 25px 70px rgba(0,0,0,0.38); }
 .end-photo img { object-fit: cover; filter: saturate(0.78) contrast(1.08) brightness(0.8); transform: scale(1.06); animation: filmSettles 6s 300ms cubic-bezier(0.22,1,0.36,1) forwards; }
-.end-photo-one { inset: -3% -3% auto 9%; height: 57%; transform: rotate(2.2deg); }
+.end-photo-one { left: 12%; top: -3%; width: 57%; height: 42%; transform: rotate(2.2deg); }
 .end-photo-one img { object-position: center 42%; }
-.end-photo-two { left: 2%; bottom: -2%; width: 45%; height: 47%; transform: rotate(-3deg); }
+.end-photo-two { left: 0; top: 37%; width: 35%; height: 31%; transform: rotate(-3deg); }
 .end-photo-two img { object-position: center 45%; }
-.end-photo-three { right: -3%; bottom: 19%; width: 51%; height: 31%; transform: rotate(2.8deg); }
-.end-photo-four { right: 4%; bottom: -4%; width: 46%; height: 28%; transform: rotate(-1.8deg); }
+.end-photo-three { right: -3%; top: 31%; width: 39%; height: 26%; transform: rotate(2.8deg); }
+.end-photo-four { right: -2%; bottom: -3%; width: 46%; height: 31%; transform: rotate(-1.8deg); }
+.end-photo-five { right: -2%; top: -2%; width: 34%; height: 31%; transform: rotate(-2.4deg); }
+.end-photo-five img { object-position: center 43%; }
+.end-photo-six { left: 31%; top: 39%; width: 35%; height: 28%; transform: rotate(1.8deg); }
+.end-photo-six img { object-position: center 46%; }
+.end-photo-seven { left: -2%; bottom: -3%; width: 33%; height: 33%; transform: rotate(2.6deg); }
+.end-photo-seven img { object-position: center 42%; }
+.end-photo-eight { left: 27%; bottom: -2%; width: 31%; height: 32%; transform: rotate(-2deg); }
+.end-photo-eight img { object-position: center 38%; }
 .end-collage-wash { position: absolute; inset: 0; z-index: 4; background: linear-gradient(90deg,var(--end-green) 0%,rgba(11,47,41,0.88) 8%,rgba(11,47,41,0.12) 45%,rgba(11,47,41,0.18)),linear-gradient(180deg,rgba(8,29,26,0.28),transparent 38%,rgba(8,29,26,0.62)); pointer-events: none; }
 
 .end-header { position: absolute; top: clamp(26px,4vh,52px); left: clamp(34px,4.2vw,74px); right: clamp(34px,4.2vw,74px); z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 20px; animation: fadeDown 650ms 250ms cubic-bezier(0.22,1,0.36,1) both; }
@@ -1918,6 +1926,10 @@ button { color: inherit; }
   .end-photo-two { left: 48%; width: 34%; }
   .end-photo-three { width: 42%; }
   .end-photo-four { width: 38%; }
+  .end-photo-five { right: -2%; width: 29%; }
+  .end-photo-six { left: 59%; width: 32%; }
+  .end-photo-seven { left: 45%; width: 29%; }
+  .end-photo-eight { left: 69%; width: 27%; }
   .end-content { width: 74%; }
   .end-content h1 { font-size: clamp(46px,8.5vw,76px); }
   .end-subtitle { max-width: 78%; font-size: clamp(10px,1.65vw,13px); }
@@ -2035,6 +2047,10 @@ button { color: inherit; }
   .end-photo-two { left: 35%; width: 52%; height: 38%; opacity: 0.72; }
   .end-photo-three { right: -7%; width: 54%; opacity: 0.72; }
   .end-photo-four { width: 58%; opacity: 0.7; }
+  .end-photo-five { right: -5%; width: 40%; opacity: 0.68; }
+  .end-photo-six { left: 54%; width: 39%; opacity: 0.68; }
+  .end-photo-seven { left: 29%; width: 36%; opacity: 0.66; }
+  .end-photo-eight { left: 62%; width: 35%; opacity: 0.66; }
   .end-collage-wash { background: linear-gradient(90deg,rgba(11,47,41,0.98),rgba(11,47,41,0.88) 62%,rgba(11,47,41,0.46)),linear-gradient(0deg,rgba(8,29,26,0.82),transparent 58%); }
 }
 
@@ -2228,6 +2244,10 @@ button { color: inherit; }
   .end-photo-two { left: 3%; width: 45%; height: 45%; opacity: 1; }
   .end-photo-three { width: 49%; opacity: 1; }
   .end-photo-four { width: 45%; opacity: 1; }
+  .end-photo-five { width: 32%; opacity: 1; }
+  .end-photo-six { width: 34%; opacity: 1; }
+  .end-photo-seven { width: 32%; opacity: 1; }
+  .end-photo-eight { width: 30%; opacity: 1; }
   .end-collage-wash { background: linear-gradient(90deg,var(--end-green),rgba(11,47,41,0.9) 22%,rgba(11,47,41,0.2) 67%),linear-gradient(180deg,rgba(8,29,26,0.2),transparent 40%,rgba(8,29,26,0.6)); }
 }
 
