@@ -738,7 +738,7 @@ button { color: inherit; }
 .tbl-port-image::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
 .tbl-model-image::after { background: linear-gradient(180deg, rgba(8,37,31,0.52), transparent 25%, transparent 76%, rgba(8,37,31,0.58)); }
 .tbl-port-image::after { background: linear-gradient(90deg, rgba(8,37,31,0.62), transparent 65%), linear-gradient(0deg, rgba(8,37,31,0.72), transparent 58%); }
-.tbl-model-image img { object-fit: cover; object-position: 50% 50%; transform: scale(1.035); animation: imageSettles 5s 200ms cubic-bezier(0.22,1,0.36,1) forwards; }
+.tbl-model-image img { object-fit: contain; object-position: 50% 50%; background: #071c19; transform: scale(1); animation: imageSettles 5s 200ms cubic-bezier(0.22,1,0.36,1) forwards; }
 .tbl-port-image img { object-fit: cover; object-position: center 51%; filter: saturate(0.9) contrast(1.05); transform: scale(1.04); animation: filmSettles 5s 340ms cubic-bezier(0.22,1,0.36,1) forwards; }
 .tbl-port-image { border-top: 4px solid var(--tbl-ochre); }
 
@@ -2326,8 +2326,8 @@ button { color: inherit; }
   .tbl-port-image::after { background: linear-gradient(90deg,rgba(7,31,27,0.95) 0%,rgba(7,31,27,0.72) 38%,rgba(7,31,27,0.18) 70%),linear-gradient(180deg,rgba(7,31,27,0.58),transparent 43%,rgba(7,31,27,0.83)); }
   .tbl-port-image figcaption { left: auto; right: 5%; bottom: 3.2%; color: rgba(247,240,223,0.68); }
   .tbl-port-image figcaption b { display: none; }
-  .tbl-model-image { position: absolute; top: 14%; right: 5%; z-index: 6; width: 31%; height: 31%; border: 7px solid #f7f0df; background: #f7f0df; box-shadow: 0 28px 80px rgba(0,0,0,0.38); transform: rotate(1.5deg); }
-  .tbl-model-image img { object-fit: cover; object-position: center; transform: scale(1); }
+  .tbl-model-image { position: absolute; top: 12%; right: 5%; z-index: 6; width: 24%; height: 34%; border: 7px solid #f7f0df; background: #071c19; box-shadow: 0 28px 80px rgba(0,0,0,0.38); transform: rotate(1.5deg); }
+  .tbl-model-image img { object-fit: contain; object-position: center; transform: scale(1); }
   .tbl-model-image::after { background: linear-gradient(180deg,transparent 72%,rgba(9,45,39,0.28)); }
   .tbl-model-image figcaption { left: 12px; right: 12px; bottom: 10px; padding: 7px 9px; color: #f7f0df; background: rgba(9,45,39,0.78); }
   .tbl-meta { top: 8.5%; left: 5%; right: 5%; color: rgba(247,240,223,0.72); }
@@ -2380,7 +2380,7 @@ button { color: inherit; }
   .practice-card { bottom: 8.5%; }
 
   .tbl-heading { top: 14%; }
-  .tbl-model-image { top: 12%; height: 30%; }
+  .tbl-model-image { top: 11%; height: 32%; }
   .tbl-stage-tabs { top: 44%; bottom: 18%; }
   .tbl-stage-content,
   .tbl-stage-content.stage-apply { top: 43%; bottom: 19%; padding: 12px 15px; }

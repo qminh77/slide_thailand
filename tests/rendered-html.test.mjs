@@ -132,7 +132,22 @@ test("gives the listening and sustainability chapters distinct desktop art direc
   assert.match(styles, /\.accent-visual \{ position: absolute; inset: 0;/);
   assert.match(styles, /Slide 04 becomes a port field report/);
   assert.match(styles, /\.tbl-port-image \{ position: absolute; inset: 0;/);
-  assert.match(styles, /\.tbl-model-image \{ position: absolute; top: 14%; right: 5%;/);
+  assert.match(styles, /\.tbl-model-image \{ position: absolute; top: 12%; right: 5%;/);
+  assert.match(styles, /\.tbl-model-image img \{ object-fit: contain;/);
+});
+
+test("provides a native Next.js build path for Vercel", async () => {
+  const [packageJson, vercelJson] = await Promise.all([
+    readFile(new URL("../package.json", import.meta.url), "utf8"),
+    readFile(new URL("../vercel.json", import.meta.url), "utf8"),
+  ]);
+  const packageConfig = JSON.parse(packageJson);
+  const vercelConfig = JSON.parse(vercelJson);
+  assert.equal(packageConfig.scripts["build:vercel"], "next build");
+  assert.equal(packageConfig.dependencies.next, "16.3.1");
+  assert.equal(vercelConfig.framework, "nextjs");
+  assert.equal(vercelConfig.buildCommand, "npm run build:vercel");
+  assert.equal("outputDirectory" in vercelConfig, false);
 });
 
 test("uses language-aware typography guards for translated slide copy", async () => {

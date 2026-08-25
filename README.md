@@ -33,3 +33,7 @@ Build and verify with:
 ```bash
 npm test
 ```
+
+## Deployment
+
+The default `build` script produces the Sites/Cloudflare runtime bundle. Vercel uses the native Next.js adapter through `vercel.json` and `npm run build:vercel`; no output-directory override is required.
