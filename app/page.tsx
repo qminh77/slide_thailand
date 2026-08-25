@@ -1433,7 +1433,7 @@ export default function Home() {
             <div className="tbl-meta"><span>{tblText.fieldNote}</span><span>{tblText.modelLabel}</span></div>
 
             <figure className="tbl-model-image">
-              <Image src="/images/tbl-planet-people-profit.webp" alt={tblText.tblImageAlt} fill priority sizes="(max-width: 900px) 100vw, 42vw" />
+              <Image src="/images/tbl-planet-people-profit.webp" alt={tblText.tblImageAlt} fill priority sizes="(max-width: 900px) 100vw, 14vw" />
               <figcaption><b>{tblText.zoomLabel}</b><span>{tblText.closeUp}</span><i>→</i><span>{tblText.bigPicture}</span></figcaption>
             </figure>
 
