@@ -40,6 +40,10 @@ test("keeps all three languages and accessible controls in the slide source", as
   assert.match(page, /requestFullscreen/);
   assert.match(page, /autoPlay muted loop playsInline/);
   assert.match(page, /gallery-viewer/);
+  assert.match(page, /gallery-page-controls/);
+  assert.doesNotMatch(page, /className="gallery-meta"/);
+  assert.doesNotMatch(page, /className="tile-(?:shade|label|open)"/);
+  assert.doesNotMatch(page, /className="viewer-caption"/);
   assert.match(page, /setSelectedIndex/);
   assert.match(page, /onTouchStart/);
   assert.match(page, /handleDeckTouchStart/);

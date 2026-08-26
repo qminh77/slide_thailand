@@ -1346,25 +1346,16 @@ button { color: inherit; }
   background: var(--red);
 }
 
-.gallery-meta {
+.gallery-page-controls {
   position: absolute;
   top: clamp(24px, 3.4vh, 46px);
-  left: clamp(18px, 1.8vw, 34px);
   right: clamp(18px, 1.8vw, 34px);
   z-index: 9;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 14px;
+  gap: 8px;
   color: var(--paper);
-  text-transform: uppercase;
 }
-
-.gallery-meta > div { display: flex; align-items: baseline; gap: 14px; }
-.gallery-meta strong { font-size: 11px; letter-spacing: 0.16em; }
-.gallery-meta span { color: rgba(242, 235, 220, 0.62); font-size: 8px; letter-spacing: 0.12em; }
-
-.gallery-page-controls { display: flex; align-items: center; gap: 8px; }
 .gallery-page-controls button {
   display: grid;
   place-items: center;
@@ -1384,7 +1375,7 @@ button { color: inherit; }
 
 .gallery-grid {
   position: absolute;
-  inset: clamp(68px, 9vh, 104px) clamp(18px, 1.8vw, 34px) clamp(30px, 4vh, 54px);
+  inset: clamp(30px, 4vh, 54px) clamp(18px, 1.8vw, 34px) clamp(30px, 4vh, 54px);
   z-index: 3;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1440,51 +1431,6 @@ button { color: inherit; }
 .gallery-tile:hover video,
 .gallery-tile:focus-visible img,
 .gallery-tile:focus-visible video { transform: scale(1.045); filter: saturate(1) contrast(1.04); }
-
-.tile-shade {
-  position: absolute;
-  inset: 42% 0 0;
-  background: linear-gradient(0deg, rgba(12, 12, 10, 0.78), transparent);
-  pointer-events: none;
-}
-
-.tile-label,
-.tile-open {
-  position: absolute;
-  z-index: 2;
-  color: var(--paper);
-}
-
-.tile-label {
-  left: 11px;
-  bottom: 10px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: clamp(6px, 0.52vw, 9px);
-  font-weight: 800;
-  letter-spacing: 0.13em;
-}
-
-.tile-label i { width: 6px; height: 6px; border-radius: 50%; background: #e04a3f; box-shadow: 0 0 0 4px rgba(224, 74, 63, 0.18); }
-
-.tile-open {
-  top: 9px;
-  right: 9px;
-  display: grid;
-  place-items: center;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: rgba(23, 22, 18, 0.68);
-  font-size: 10px;
-  opacity: 0;
-  transform: translate(-4px, 4px);
-  transition: opacity 220ms ease, transform 220ms ease;
-}
-
-.gallery-tile:hover .tile-open,
-.gallery-tile:focus-visible .tile-open { opacity: 1; transform: translate(0); }
 
 .thai-stamp {
   position: absolute;
@@ -1589,7 +1535,7 @@ button { color: inherit; }
   z-index: 4;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 0.15em;
@@ -1610,7 +1556,7 @@ button { color: inherit; }
 
 .viewer-stage {
   position: absolute;
-  inset: 54px 0 142px;
+  inset: 54px 0 78px;
   overflow: hidden;
   background: #171612;
   animation: viewerMediaIn 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -1638,19 +1584,6 @@ button { color: inherit; }
 
 .viewer-arrow.previous { left: 18px; }
 .viewer-arrow.next { right: 18px; }
-
-.viewer-caption {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 82px;
-  display: flex;
-  align-items: baseline;
-  gap: 22px;
-}
-
-.viewer-caption span { color: var(--gold); font-size: 9px; font-weight: 800; letter-spacing: 0.15em; }
-.viewer-caption p { max-width: 720px; margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(18px, 1.6vw, 28px); line-height: 1.25; }
 
 .viewer-thumbnails {
   position: absolute;
@@ -1809,13 +1742,9 @@ button { color: inherit; }
   .memory-wall { top: 0; width: 100%; height: 50%; }
   .memory-wall::before { background: linear-gradient(0deg, rgba(23, 22, 18, 0.68), transparent 38%); }
   .memory-wall::after { inset: auto 0 0; width: auto; height: 4px; }
-  .gallery-meta { top: 68px; left: 18px; right: 18px; }
-  .gallery-meta > div { width: 100%; justify-content: space-between; }
-  .gallery-meta strong { font-size: 9px; }
-  .gallery-meta span { font-size: 7px; }
   .gallery-page-controls { display: none; }
   .gallery-grid {
-    inset: 98px 0 16px 18px;
+    inset: 72px 0 16px 18px;
     display: flex;
     gap: 10px;
     overflow-x: auto;
@@ -1833,8 +1762,6 @@ button { color: inherit; }
     scroll-snap-align: center;
   }
   .gallery-tile.page-hidden { display: block; }
-  .tile-label { font-size: 8px; }
-  .tile-open { opacity: 1; transform: none; }
   .slide-copy { top: auto; bottom: 8.5%; left: 26px; width: calc(100% - 52px); transform: none; }
   .slide-copy h1 { max-width: 580px; font-size: clamp(42px, 11.5vw, 60px); line-height: 0.9; }
   .description { max-width: 520px; }
@@ -1847,9 +1774,7 @@ button { color: inherit; }
   .gallery-viewer { padding: 12px; }
   .viewer-panel { width: 100%; height: 100%; }
   .viewer-topbar { top: 2px; }
-  .viewer-stage { inset: 52px 0 190px; }
-  .viewer-caption { bottom: 104px; display: block; }
-  .viewer-caption p { margin-top: 8px; font-size: clamp(16px, 4.6vw, 23px); }
+  .viewer-stage { inset: 52px 0 86px; }
   .viewer-thumbnails { bottom: 22px; }
   .viewer-thumbnails button { flex-basis: 58px; height: 50px; }
   .viewer-arrow { top: 40%; width: 40px; height: 40px; }
@@ -2064,11 +1989,11 @@ button { color: inherit; }
 @media (max-width: 390px) {
   .intro-slide { min-height: 620px; }
   .memory-wall { height: 46%; }
-  .gallery-grid { top: 94px; }
+  .gallery-grid { top: 68px; }
   .slide-copy { bottom: 7%; }
   .description { max-width: 94%; }
   .journey-button { gap: 18px; margin-top: 14px; font-size: 8px; }
-  .viewer-stage { bottom: 205px; }
+  .viewer-stage { bottom: 90px; }
 }
 
 @media (max-width: 900px) and (orientation: landscape) and (max-height: 600px) {
@@ -2077,7 +2002,6 @@ button { color: inherit; }
   .memory-wall { top: 0; right: 0; width: 64%; height: 100%; }
   .memory-wall::before { background: linear-gradient(90deg, rgba(23, 22, 18, 0.5), transparent 34%); }
   .memory-wall::after { inset: 0 auto 0 0; width: 4px; height: auto; }
-  .gallery-meta { top: 18px; left: 14px; }
   .gallery-grid {
     inset: 50px 12px 12px 14px;
     display: grid;
@@ -2111,8 +2035,6 @@ button { color: inherit; }
   .thai-stamp small { font-size: 5px; }
   .slide-progress { left: 18px; bottom: 12px; }
   .viewer-stage { inset: 42px 0 96px; }
-  .viewer-caption { bottom: 44px; }
-  .viewer-caption p { font-size: 14px; }
   .viewer-thumbnails { display: none; }
 
   .story-slide { display: grid; grid-template-columns: 41% 59%; width: 100vw; height: 100svh; min-height: 0; overflow: hidden; }
