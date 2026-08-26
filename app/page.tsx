@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { type TouchEvent, useCallback, useEffect, useRef, useState } from "react";
 
 type Language = "vi" | "th" | "en";
 type StoryStageId = "observe" | "understand" | "connect" | "apply";
@@ -1138,6 +1138,12 @@ const languages: { id: Language; label: string; longLabel: string }[] = [
   { id: "en", label: "EN", longLabel: "English" },
 ];
 
+const mobileNavigationCopy: Record<Language, { previous: string; next: string; hint: string }> = {
+  vi: { previous: "Slide trước", next: "Slide tiếp theo", hint: "Vuốt ngang để chuyển slide" },
+  th: { previous: "สไลด์ก่อนหน้า", next: "สไลด์ถัดไป", hint: "ปัดซ้ายหรือขวาเพื่อเปลี่ยนสไลด์" },
+  en: { previous: "Previous slide", next: "Next slide", hint: "Swipe sideways to change slides" },
+};
+
 const htmlLanguage: Record<Language, string> = { vi: "vi", th: "th", en: "en" };
 
 export default function Home() {
@@ -1152,6 +1158,7 @@ export default function Home() {
   const slideRef = useRef<HTMLElement>(null);
   const transitionTimers = useRef<number[]>([]);
   const touchStartX = useRef<number | null>(null);
+  const deckTouchStart = useRef<{ x: number; y: number } | null>(null);
   const text = copy[language];
   const storyText = storyCopy[language];
   const stages = storyStages[language];
@@ -1230,6 +1237,33 @@ export default function Home() {
       }, 1500),
     ];
   }, [currentSlide, transitioning]);
+
+  const moveDeck = useCallback((direction: -1 | 1) => {
+    if (direction === -1 && currentSlide === 1) return;
+    const nextSlide = currentSlide === 5 && direction === 1 ? 1 : currentSlide + direction;
+    goToSlide(nextSlide as 1 | 2 | 3 | 4 | 5);
+  }, [currentSlide, goToSlide]);
+
+  const handleDeckTouchStart = useCallback((event: TouchEvent<HTMLElement>) => {
+    const target = event.target as Element | null;
+    if (selectedIndex !== null || transitioning || target?.closest("button, a, .gallery-grid, .gallery-viewer, .stage-tabs, .accent-stage-tabs, .tbl-stage-tabs")) {
+      deckTouchStart.current = null;
+      return;
+    }
+    const touch = event.touches[0];
+    deckTouchStart.current = touch ? { x: touch.clientX, y: touch.clientY } : null;
+  }, [selectedIndex, transitioning]);
+
+  const handleDeckTouchEnd = useCallback((event: TouchEvent<HTMLElement>) => {
+    const start = deckTouchStart.current;
+    deckTouchStart.current = null;
+    const touch = event.changedTouches[0];
+    if (!start || !touch) return;
+    const distanceX = touch.clientX - start.x;
+    const distanceY = touch.clientY - start.y;
+    if (Math.abs(distanceX) < 58 || Math.abs(distanceX) < Math.abs(distanceY) * 1.35) return;
+    moveDeck(distanceX > 0 ? -1 : 1);
+  }, [moveDeck]);
 
   const selectStage = useCallback((index: number) => {
     setActiveStage((index + 4) % 4);
@@ -1365,10 +1399,18 @@ export default function Home() {
     </div>
   );
 
+  const mobileDeckNav = (
+    <nav className="mobile-deck-nav" aria-label={mobileNavigationCopy[language].hint}>
+      <button type="button" onClick={() => moveDeck(-1)} disabled={currentSlide === 1} aria-label={mobileNavigationCopy[language].previous}>←</button>
+      <span><b>{String(currentSlide).padStart(2, "0")} / 05</b><i>{mobileNavigationCopy[language].hint}</i></span>
+      <button type="button" onClick={() => moveDeck(1)} aria-label={mobileNavigationCopy[language].next}>{currentSlide === 5 ? "↺" : "→"}</button>
+    </nav>
+  );
+
   if (currentSlide === 5) {
     return (
       <main className="presentation-shell">
-        <section className={`end-slide ${switching ? "is-switching" : ""}`} data-language={language} ref={slideRef} aria-label={endingText.slideAria}>
+        <section className={`end-slide ${switching ? "is-switching" : ""}`} data-language={language} ref={slideRef} aria-label={endingText.slideAria} onTouchStart={handleDeckTouchStart} onTouchEnd={handleDeckTouchEnd}>
           <div className="end-collage">
             <figure className="end-photo end-photo-one"><Image src="/images/journey-05-crowd.webp" alt={endingText.imageAltOne} fill priority sizes="(max-width: 900px) 55vw, 34vw" /></figure>
             <figure className="end-photo end-photo-two"><Image src="/images/journey-02-team-talk.webp" alt={endingText.imageAltTwo} fill sizes="(max-width: 900px) 46vw, 24vw" /></figure>
@@ -1417,6 +1459,7 @@ export default function Home() {
             <p><kbd>←</kbd><kbd>→</kbd> {endingText.explore}</p>
           </footer>
 
+          {mobileDeckNav}
           {transitionCurtain}
         </section>
       </main>
@@ -1428,7 +1471,7 @@ export default function Home() {
 
     return (
       <main className="presentation-shell">
-        <section className={`tbl-slide ${switching ? "is-switching" : ""}`} data-language={language} ref={slideRef} aria-label={tblText.slideAria}>
+        <section className={`tbl-slide ${switching ? "is-switching" : ""}`} data-language={language} ref={slideRef} aria-label={tblText.slideAria} onTouchStart={handleDeckTouchStart} onTouchEnd={handleDeckTouchEnd}>
           <aside className="tbl-visual" aria-label={tblText.visualAria}>
             <div className="tbl-meta"><span>{tblText.fieldNote}</span><span>{tblText.modelLabel}</span></div>
 
@@ -1484,6 +1527,7 @@ export default function Home() {
             </footer>
           </article>
 
+          {mobileDeckNav}
           {transitionCurtain}
         </section>
       </main>
@@ -1493,7 +1537,7 @@ export default function Home() {
   if (currentSlide === 3) {
     return (
       <main className="presentation-shell">
-        <section className={`accent-slide ${switching ? "is-switching" : ""}`} data-language={language} ref={slideRef} aria-label={accentText.slideAria}>
+        <section className={`accent-slide ${switching ? "is-switching" : ""}`} data-language={language} ref={slideRef} aria-label={accentText.slideAria} onTouchStart={handleDeckTouchStart} onTouchEnd={handleDeckTouchEnd}>
           <aside className="accent-visual" aria-label={accentText.visualAria}>
             <Image src="/images/journey-10-classroom.webp" alt={accentText.imageAlt} fill priority sizes="(max-width: 900px) 100vw, 48vw" />
             <div className="accent-wash" aria-hidden="true" />
@@ -1561,6 +1605,7 @@ export default function Home() {
             </footer>
           </article>
 
+          {mobileDeckNav}
           {transitionCurtain}
         </section>
       </main>
@@ -1570,7 +1615,7 @@ export default function Home() {
   if (currentSlide === 2) {
     return (
       <main className="presentation-shell">
-        <section className={`story-slide ${switching ? "is-switching" : ""}`} data-language={language} ref={slideRef} aria-label={storyText.slideAria}>
+        <section className={`story-slide ${switching ? "is-switching" : ""}`} data-language={language} ref={slideRef} aria-label={storyText.slideAria} onTouchStart={handleDeckTouchStart} onTouchEnd={handleDeckTouchEnd}>
           <div className="story-film" aria-label={storyText.filmAria}>
             <video autoPlay muted loop playsInline preload="metadata" poster="/images/memory-ride-poster.webp"><source src="/images/memory-ride.mp4" type="video/mp4" /></video>
             <div className="film-wash" aria-hidden="true" />
@@ -1631,6 +1676,7 @@ export default function Home() {
             </footer>
           </article>
 
+          {mobileDeckNav}
           {transitionCurtain}
         </section>
       </main>
@@ -1639,7 +1685,7 @@ export default function Home() {
 
   return (
     <main className="presentation-shell">
-      <section className="intro-slide" data-language={language} ref={slideRef} aria-label="Thailand — slide 1 of 5">
+      <section className="intro-slide" data-language={language} ref={slideRef} aria-label="Thailand — slide 1 of 5" onTouchStart={handleDeckTouchStart} onTouchEnd={handleDeckTouchEnd}>
         <div className="paper-noise" aria-hidden="true" />
 
         <header className="slide-header">
@@ -1693,6 +1739,7 @@ export default function Home() {
         <div className="thai-stamp" aria-hidden="true"><span>สวัสดี</span><i /><small>SAWASDEE</small></div>
         <nav className="slide-progress" aria-label="Slide progress"><span className="current">01</span><span className="track"><i /></span><span>05</span></nav>
         <button className="navigation-hint" type="button" onClick={() => goToSlide(2)} aria-label={text.next}><kbd>→</kbd> / <kbd>SPACE</kbd></button>
+        {selectedIndex === null && mobileDeckNav}
         {transitionCurtain}
 
         {selectedItem && selectedIndex !== null && (
