@@ -174,6 +174,8 @@ test("uses language-aware typography guards for translated slide copy", async ()
   assert.match(styles, /tbl-slide\[data-language="th"\]/);
   assert.match(styles, /end-slide\[data-language="vi"\]/);
   assert.match(styles, /end-slide\[data-language="th"\]/);
+  assert.match(styles, /intro-slide\[data-language="en"\] \.slide-copy \{[^}]*width: calc\(36% - clamp\(36px, 7\.2vw, 128px\)\)/s);
+  assert.match(styles, /intro-slide\[data-language="en"\] \.slide-copy h1 \{[^}]*max-width: 100%[^}]*font-size: clamp\(44px, 3\.65vw, 68px\)/s);
   assert.match(styles, /intro-slide\[data-language="th"\]/);
   assert.match(styles, /\.accent-stage-content \{[^}]*align-content: start/s);
   assert.match(styles, /text-wrap: balance/);
